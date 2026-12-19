@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "20261219T225134Z-e23fcca6",
+  "status": "passed",
+  "artifacts": {
+    "rendering.json": {
+      "bytes": 8614,
+      "sha256": "16912e20422b4f97c3b00ca02950da977b4d19ce1e00d588d2c8a84790f6eb7b"
+    },
+    "http.json": {
+      "bytes": 85889,
+      "sha256": "5ba599e6bc5d08c1fd895b19071f8a625f9807d8e49822ce00d254501e54787b"
+    },
+    "process-summaries.json": {
+      "bytes": 48517,
+      "sha256": "82a0e826772c51a96beb8225cc42e72c05ccacd6145afb371a324e8b888df962"
+    },
+    "admission.json": {
+      "bytes": 961,
+      "sha256": "4a602743a6ef6128e9bf67f7d21ca5fbbbe2b1f094fa79c70c151328475509f5"
+    },
+    "summary.json": {
+      "bytes": 2944,
+      "sha256": "e2f23532e8fb110b99439df6bcb6a039ac7bced967c50948c50d074d26b48f33"
+    }
+  },
+  "fullArchives": "External independent framework-benchmarks checkout; no sources, executables, caches or traces included",
+  "sourceValidation": "Both upstream retained capture/source snapshots verified at export; native compiler/model/transport artifact hashes rechecked",
+  "exporterSha256": "4a1dec4bb6cd02afd0462d893bb124281a0aefdb1156ae256f9eec3eee168654",
+  "originalCompressedProcessSummariesSha256": "be2dbee9a5bd7c5588244f6d65cd09f38adc86c84af3a8934e00f633d2c6b853"
+}

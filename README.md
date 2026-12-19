@@ -1,3 +1,8 @@
+> **Gandr fork:** see [gandr/README.md](gandr/README.md) for the selected native
+> SSR/HTTP adapters and [gandr/published](gandr/published) for compact validated
+> local captures. The upstream scores below retain their original provenance;
+> this fork does not claim upstream acceptance of Gandr or a full campaign.
+
 # SSR benchmarks for web frameworks
 
 Reproducible **server-side rendering (SSR) benchmarks** and **web framework benchmarks**

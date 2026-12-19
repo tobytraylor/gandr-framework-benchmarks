@@ -1,0 +1,23 @@
+{
+  "scope": "local adapter admission; not unchanged upstream parity",
+  "normalization": "gandr-hydration-v1: numeric data-gs-node attributes; attribute-free numeric data-gs-text spans containing only text/comments",
+  "browser": "149.0.7827.55",
+  "checks": [
+    "unmodified upstream comparison rejects hydration markers",
+    "documented hydration-only comparison matches all DOM content, classes and attributes",
+    "runtime prepared-state variation changes output and escaping",
+    "content negative control rejected",
+    "class negative control rejected",
+    "ordinary attribute negative control rejected",
+    "nontransparent span negative control rejected",
+    "invalid marker negative control rejected"
+  ],
+  "bytes": {
+    "gandr": 39425,
+    "react": 25202
+  },
+  "sha256": {
+    "gandr": "b53548f961c1d7858b4ad8e77c6113eb6e6351569d3cc4f8a1af281aae5f0585",
+    "react": "768a7a20cc8e661f7653ebb341e1750e2ee88e78b9aafe3cd667f29cb98bb8a4"
+  }
+}

@@ -9,6 +9,7 @@ export const WORKLOADS = Object.freeze([
 ]);
 
 export const ENGINES = Object.freeze([
+  Object.freeze({ id: "gandr", label: "Gandr", language: "Goose / GSX", server: "libuv; current transport closes each response" }),
   Object.freeze({ id: "proa", label: "Proa", language: "Rust", server: "Axum" }),
   Object.freeze({ id: "react", label: "React", language: "JavaScript", server: "node:http" }),
   Object.freeze({ id: "marko", label: "Marko", language: "JavaScript", server: "node:http" }),
@@ -28,7 +29,7 @@ export function scenarioContract() {
   return {
     id: SCENARIO_ID,
     workloads: WORKLOADS.map(({ id, label, path, cardinality, fixedRateRps }) => ({ id, label, path, cardinality, fixedRateRps })),
-    concurrencyModel: "one server process per engine, pinned to one core of work: Proa one Tokio worker thread, Go GOMAXPROCS=1, Node single process",
+    concurrencyModel: "one server process per engine, pinned to one core of work: Gandr one libuv loop, Proa one Tokio worker thread, Go GOMAXPROCS=1, Node single process",
     responseContract: "every measured response is byte-identical to the engine's parity-gated canonical dump",
   };
 }

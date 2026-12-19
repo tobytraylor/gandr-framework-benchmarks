@@ -38,6 +38,7 @@ import { validateShowcaseHtml } from "../showcase/admission.mjs";
 import { loadFixture } from "../showcase/fixture.mjs";
 import { canonicalDigest } from "../showcase/import.mjs";
 import { canonicalDocument, firstDifference } from "./dom.mjs";
+import { gandrDocument, normalization as gandrNormalization } from "../../../gandr/dom.mjs";
 import { refreshProa } from "./refresh-proa.mjs";
 import { validateProaRenderRun } from "./render-contract.mjs";
 import { validateCanonicalResult } from "./report.mjs";
@@ -594,7 +595,7 @@ async function parityGate(temporaryDirectory, activeWorkloads = workloads) {
           process.stdout.write(".");
           continue;
         }
-        const canonical = JSON.stringify(await canonicalDocument(page, html));
+        const canonical = JSON.stringify(await (rendererId === "gandr" ? gandrDocument(page, html) : canonicalDocument(page, html)));
         if (rendererId === referenceId) {
           expectedHtml = html;
           expectedCanonical = canonical;
@@ -633,7 +634,7 @@ async function parityGate(temporaryDirectory, activeWorkloads = workloads) {
         parityBytes[rendererId][workload.id] = Buffer.byteLength(html);
         parity[rendererId][workload.id] = {
           status: "pass",
-          mode: "semantic DOM",
+          mode: rendererId === "gandr" ? gandrNormalization : "semantic DOM",
           canonical_sha256: sha256(canonical),
           output_bytes: Buffer.byteLength(html),
           payload_delta_bytes:
@@ -863,6 +864,7 @@ async function captureProductScaling(temporaryDirectory) {
     command: `./rendering/run-all --product-scaling${smoke ? " --smoke" : ""}`,
     limitations: [
       "Renderer-only latency excludes routing, middleware, databases, HTTP transfer, hydration, and network latency.",
+            ...(rendererIds.includes("gandr") ? [gandrNormalization + "; raw output retains all hydration markup and charged bytes; fixed 4x8 component topology, prepared dynamic strings, no response cache; selected local engineering run only"] : []),
       "Every row builds a fresh independently owned response; fixture data construction is outside the timed region.",
       "This engineering capture describes one machine and one scaling workload; it is not a universal application ranking.",
     ],
@@ -1233,6 +1235,7 @@ try {
           ],
           limitations: [
             "Renderer-only latency excludes routing, middleware, databases, HTTP transfer, hydration, and network latency.",
+            ...(rendererIds.includes("gandr") ? [gandrNormalization + "; raw output retains all hydration markup and charged bytes; fixed 4x8 component topology, prepared dynamic strings, no response cache; selected local engineering run only"] : []),
             "Semantic DOM parity permits documented serializer metadata and whitespace differences; payload deltas remain visible.",
             "This capture describes one machine and these eight workloads; it is not a universal application ranking.",
             ...(rendererIds.includes("exact")

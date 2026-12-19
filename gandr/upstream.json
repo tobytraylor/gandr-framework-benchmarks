@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/Proa-Labs/framework-benchmarks.git",
+  "revision": "9ba5beb6a1d0dcd51ed4dcec3d9be5048bc8012e",
+  "branch": "gandr",
+  "hostedForkCreated": true,
+  "upstreamPrDeferredUntilGandrLive": true,
+  "gandrSource": "GANDR_ROOT environment variable; never copy the framework into this fork",
+  "forkRepository": "https://github.com/tobytraylor/gandr-framework-benchmarks",
+  "gandrRepository": "https://github.com/tobytraylor/gandr"
+}

@@ -49,3 +49,6 @@ benchmarks/framework-ssr/adapters/astro/src/pages/showcase/
 benchmarks/framework-ssr/adapters/sveltekit/src/routes/showcase/
 benchmarks/framework-ssr/adapters/sveltekit/.showcase-generated/
 benchmarks/framework-ssr/adapters/next/app/(showcase)/
+
+# Local Gandr adapter generated native/model artifacts.
+benchmarks/rendering/external/gandr/build/

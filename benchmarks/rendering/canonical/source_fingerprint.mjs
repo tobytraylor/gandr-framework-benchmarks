@@ -5,6 +5,8 @@ import { join } from "node:path";
 import { workspaceSources } from "../../../tooling/capture/workspace-sources.mjs";
 
 const sourcePaths = [
+  "gandr/dom.mjs",
+  "gandr/parity.mjs",
   ".nvmrc",
   "Cargo.lock",
   "tooling/maintenance/proa-refresh-evidence.mjs",

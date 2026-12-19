@@ -52,7 +52,8 @@ const external = join(root, "benchmarks/rendering", "external");
 const defaultOutput = join(here, "results", "latest.json");
 const engineIds = ENGINES.map(({ id }) => id);
 const workloadIds = WORKLOADS.map(({ id }) => id);
-const basePorts = { proa: 15720, react: 15721, marko: 15722, "go-html-template": 15723, sveltekit: 15724 };
+// Local fork uses the registered Gandr block. Never launch upstream default ports here.
+const basePorts = { gandr:5594, react:5595, "go-html-template":5596, marko:5597, proa:5598, sveltekit:5599 };
 
 // Runner and report consume the same data-only measured-source manifest.
 export const benchmarkSourceFiles = await readMeasuredSources(import.meta.url);
@@ -92,6 +93,7 @@ const config = {
   tolerateGeneratorLimits: process.argv.includes("--tolerate-generator-limits"),
   outputPath: isAbsolute(outputOption) ? outputOption : join(root, outputOption),
 };
+if (config.engines.includes("gandr") && config.workloads.some(id => id !== "cards")) throw new Error("Gandr currently supports only cards");
 for (const engine of config.engines) {
   if (!engineIds.includes(engine)) throw new Error(`unknown engine: ${engine}`);
 }
@@ -126,6 +128,7 @@ async function run(command, args, options = {}) {
 
 async function build() {
   if (config.skipBuild) return;
+  if (config.engines.includes("gandr")) await execFile("python3", [join(external,"gandr/build.py")], {cwd:root,env:process.env});
   if (config.engines.includes("sveltekit")) await buildSvelteKit();
   if (config.engines.includes("proa")) {
     console.log("Building the Proa release server and canonical adapter...");
@@ -155,12 +158,13 @@ async function build() {
 
 function adapterInvocation(engine, workload, dumpPath) {
   const extra = ["--workload", workload, "--dump", dumpPath, "--dump-only"];
+  if (engine === "gandr") return {command:join(external,"gandr/build/suite_bench"),args:extra,options:{cwd:root}};
   if (engine === "sveltekit") return { command: process.execPath, args: ["dump.mjs", ...extra], options: { cwd: sveltekitDirectory, env: { ...process.env, NODE_ENV: "production" } } };
   if (engine === "proa") {
     return { command: rustBinary("representative_suite_bench"), args: ["--framework", "proa", ...extra], options: { cwd: root } };
   }
   if (engine === "react") {
-    return { command: process.execPath, args: ["suite_bench.mjs", ...extra], options: { cwd: join(external, "react"), env: { ...process.env, NODE_ENV: "production" } } };
+    return { command: "node", args: ["suite_bench.mjs", ...extra], options: { cwd: join(external, "react"), env: { ...process.env, NODE_ENV: "production" } } };
   }
   if (engine === "marko") {
     return { command: process.execPath, args: ["suite_bench.mjs", ...extra], options: { cwd: join(external, "marko") } };
@@ -190,16 +194,21 @@ async function canonicalDumps() {
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
+  if (config.engines.includes("gandr")) {
+    const proof=JSON.parse(readFileSync(join(root,"gandr/build/parity/proof.json"),"utf8"));
+    if(dumps.gandr.cards.sha256!==proof.sha256.gandr || (dumps.react && dumps.react.cards.sha256!==proof.sha256.react)) throw new Error("HTTP renderer differs from browser-admitted source-backed fixture");
+  }
   return dumps;
 }
 
 function serverSpec(engine, port) {
+  if (engine === "gandr") return {spec:{label:"gandr",command:join(external,"gandr/build/suite_bench"),args:["--serve",String(port)],cwd:root},env:{}};
   if (engine === "sveltekit") return sveltekitServerSpec(port);
   if (engine === "proa") {
     return { spec: { label: "proa", command: rustBinary("proa_page_server"), args: [], cwd: root }, env: { PORT: String(port), PROA_WORKER_THREADS: "1" } };
   }
   if (engine === "react") {
-    return { spec: { label: "react", command: process.execPath, args: [join(here, "react_server.mjs")], cwd: root }, env: { PORT: String(port) } };
+    return { spec: { label: "react", command: "node", args: [join(here, "react_server.mjs")], cwd: root }, env: { PORT: String(port) } };
   }
   if (engine === "marko") {
     return { spec: { label: "marko", command: process.execPath, args: [join(external, "marko", "page_server.mjs")], cwd: join(external, "marko") }, env: { PORT: String(port) } };
@@ -213,13 +222,13 @@ function validateHealth(engine, health) {
   if (health.engine !== engine) mismatches.push(`engine=${health.engine}`);
   if (health.id !== SCENARIO_ID) mismatches.push(`id=${health.id}`);
   if (typeof health.framework !== "string" || !health.framework) mismatches.push("framework missing");
-  for (const workload of WORKLOADS) {
+  for (const workload of WORKLOADS.filter(w => config.workloads.includes(w.id))) {
     const declared = health.workloads?.[workload.id];
     if (declared?.path !== workload.path || declared?.cardinality !== workload.cardinality) {
       mismatches.push(`${workload.id}=${JSON.stringify(declared)}`);
     }
   }
-  if (engine === "proa" && health.workerThreads !== 1) mismatches.push(`workerThreads=${health.workerThreads}`);
+  if (["proa", "gandr"].includes(engine) && health.workerThreads !== 1) mismatches.push(`workerThreads=${health.workerThreads}`);
   if (["react", "marko", "sveltekit"].includes(engine) && health.nodeEnv !== "production") mismatches.push(`nodeEnv=${health.nodeEnv}`);
   if (engine === "react" && health.reactDomBuild !== "production") mismatches.push(`reactDomBuild=${health.reactDomBuild}`);
   if (engine === "go-html-template" && health.gomaxprocs !== 1) mismatches.push(`gomaxprocs=${health.gomaxprocs}`);
@@ -272,7 +281,7 @@ async function main() {
     capturedAt: new Date().toISOString(),
     scenario: scenarioContract(),
     methodology: {
-      protocol: "HTTP/1.1 loopback with keep-alive and compression disabled",
+      protocol: "HTTP/1.1 loopback, clients request keep-alive, compression disabled; Gandr current transport replies Connection: close",
       javascriptMode: "production: NODE_ENV=production is set by the driver and confirmed by each JavaScript server's health endpoint; React also reports which react-dom server build it loaded",
       concurrencyModel: scenarioContract().concurrencyModel,
       closedLoop: `${config.concurrency} concurrent connections issue requests back to back; throughput is completions inside the observation window`,
@@ -296,6 +305,9 @@ async function main() {
       executionSequence: [],
     },
     host: hostMetadata(),
+    localScope: "cards-only engineering comparison; no full official publication claim; single-core affinity is not CPU isolation",
+    gandrBuild: config.engines.includes("gandr") ? JSON.parse(readFileSync(join(external,"gandr/build/provenance.json"),"utf8")) : null,
+    gandrAdmission: config.engines.includes("gandr") ? JSON.parse(readFileSync(join(root,"gandr/build/parity/proof.json"),"utf8")) : null,
     source: git,
     engines: config.engines.map((id) => ({
       ...ENGINES.find((engine) => engine.id === id),
@@ -307,7 +319,6 @@ async function main() {
   const partialOutputPath = `${config.outputPath}.partial`;
   await mkdir(dirname(config.outputPath), { recursive: true });
   const workers = await spawnWorkers(config.workers);
-  let portOffset = 0;
   const generatorLimited = [];
 
   try {
@@ -319,7 +330,7 @@ async function main() {
           const rotated = config.engines.map((_, index) => config.engines[(index + repeatIndex) % config.engines.length]);
           for (const engine of rotated) {
             const engineResult = result.engines.find((candidate) => candidate.id === engine);
-            const port = basePorts[engine] + (portOffset++ % 200) * 10;
+            const port = basePorts[engine]; // Reuse reserved port after orderly server shutdown.
             result.methodology.executionSequence.push({ engine, workload: workloadId, kind, repeat: repeatIndex + 1, port });
             const { spec, env } = serverSpec(engine, port);
             const server = startServer(spec, env);

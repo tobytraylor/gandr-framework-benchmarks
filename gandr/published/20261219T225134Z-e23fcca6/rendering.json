@@ -1,0 +1,222 @@
+{
+  "schema_version": 2,
+  "benchmark_version": "canonical-ssr-v1",
+  "capture_id": "canonical-ssr-v1-2026-12-19T22-40-57-928Z-193dabab",
+  "capture_kind": "engineering",
+  "status": "pass",
+  "captured_at": "2026-12-19T22:40:57.928Z",
+  "completed_at": "2026-12-19T22:41:00.971Z",
+  "host": {
+    "machineId": "121ffcbbdb0f520d275143bc56e02a58a00c29e85b7b2b7abf83b911dcb41687",
+    "campaignId": null,
+    "campaignProtocol": null,
+    "machineClass": null,
+    "sourceRevision": null,
+    "nodeName": null,
+    "platform": "linux",
+    "release": "6.6.87.2-microsoft-standard-WSL2",
+    "arch": "x64",
+    "cpuModel": "Intel(R) Core(TM) i9-14900HX",
+    "logicalCpuCount": 32,
+    "totalMemoryBytes": 20967444480,
+    "node": "v26.3.0",
+    "javascriptRuntime": "Bun 1.4.2",
+    "serverCpuAffinity": null,
+    "cpu_model": "Intel(R) Core(TM) i9-14900HX",
+    "cloud": null,
+    "server_cpu_affinity": null,
+    "logical_cpus": 32,
+    "memory_bytes": 20967444480,
+    "architecture": "x64",
+    "os_name": "linux",
+    "os_release": "6.6.87.2-microsoft-standard-WSL2"
+  },
+  "workloads": [
+    {
+      "id": "cards",
+      "label": "Component page",
+      "cardinality": 32,
+      "description": "4 sections, 32 cards, and 160 feature-list items",
+      "warmup": 200,
+      "iterations": 2000,
+      "negative_control": {
+        "from": "SSR Framework Benchmark",
+        "to": "SSR Framework Benchmark changed"
+      }
+    }
+  ],
+  "renderers": [
+    {
+      "id": "gandr",
+      "label": "Gandr",
+      "language": "Goose / GSX",
+      "status": "included"
+    },
+    {
+      "id": "go-html-template",
+      "label": "Go html/template",
+      "language": "Go",
+      "status": "included"
+    },
+    {
+      "id": "react",
+      "label": "React",
+      "language": "JavaScript",
+      "status": "included"
+    }
+  ],
+  "parity": {
+    "react": {
+      "cards": {
+        "status": "pass",
+        "mode": "semantic DOM",
+        "canonical_sha256": "43c50a97024231d49639400a5bfb18df7dbe5e94068cd42a732cea26ed0188b4",
+        "output_bytes": 25202,
+        "payload_delta_bytes": 0,
+        "byte_equal_to_proa": true
+      }
+    },
+    "gandr": {
+      "cards": {
+        "status": "pass",
+        "mode": "gandr-hydration-v1: numeric data-gs-node attributes; attribute-free numeric data-gs-text spans containing only text/comments",
+        "canonical_sha256": "43c50a97024231d49639400a5bfb18df7dbe5e94068cd42a732cea26ed0188b4",
+        "output_bytes": 39425,
+        "payload_delta_bytes": 14223,
+        "byte_equal_to_proa": false
+      }
+    },
+    "go-html-template": {
+      "cards": {
+        "status": "pass",
+        "mode": "semantic DOM",
+        "canonical_sha256": "43c50a97024231d49639400a5bfb18df7dbe5e94068cd42a732cea26ed0188b4",
+        "output_bytes": 25108,
+        "payload_delta_bytes": -94,
+        "byte_equal_to_proa": false
+      }
+    }
+  },
+  "measurements": {
+    "gandr": {
+      "cards": {
+        "p50_us": 22.502,
+        "p95_us": 23.1964,
+        "p99_us": 38.35733,
+        "mean_us": 23.148759999999935,
+        "process_p50_min_us": 22.495,
+        "process_p50_max_us": 22.504,
+        "independent_processes": 3,
+        "samples_per_process": 2000,
+        "warmups_per_process": 200,
+        "output_bytes": 39425,
+        "allocation_policy": "Normal generated GSX model html; fresh owned Goose builder, destruction outside timer; prepared state outside timer; hydration metadata retained",
+        "memory": {
+          "metric": "native-process-peak-rss-v2",
+          "method": "os-process-resource-usage",
+          "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
+          "peak_rss_bytes": 2359296,
+          "process_peak_rss_bytes": [
+            2359296,
+            2359296,
+            2359296
+          ]
+        },
+        "capture_id": "canonical-ssr-v1-2026-12-19T22-40-57-928Z-193dabab"
+      }
+    },
+    "go-html-template": {
+      "cards": {
+        "p50_us": 129.6515,
+        "p95_us": 264.83669999999995,
+        "p99_us": 1806.33422,
+        "mean_us": 203.27446700000039,
+        "process_p50_min_us": 129.5795,
+        "process_p50_max_us": 129.7355,
+        "independent_processes": 3,
+        "samples_per_process": 2000,
+        "warmups_per_process": 200,
+        "output_bytes": 25108,
+        "allocation_policy": "fresh bytes.Buffer and owned string",
+        "memory": {
+          "metric": "native-process-peak-rss-v2",
+          "method": "os-process-resource-usage",
+          "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
+          "peak_rss_bytes": 14639104,
+          "process_peak_rss_bytes": [
+            14639104,
+            14680064,
+            14606336
+          ]
+        },
+        "capture_id": "canonical-ssr-v1-2026-12-19T22-40-57-928Z-193dabab"
+      }
+    },
+    "react": {
+      "cards": {
+        "p50_us": 84.138,
+        "p95_us": 787.1845999999995,
+        "p99_us": 1682.2189899999992,
+        "mean_us": 167.08962000000008,
+        "process_p50_min_us": 80.917,
+        "process_p50_max_us": 85.775,
+        "independent_processes": 3,
+        "samples_per_process": 2000,
+        "warmups_per_process": 200,
+        "output_bytes": 25202,
+        "allocation_policy": "React renderToString; fresh owned string",
+        "memory": {
+          "metric": "native-process-peak-rss-v2",
+          "method": "os-process-resource-usage",
+          "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
+          "peak_rss_bytes": 116998144,
+          "process_peak_rss_bytes": [
+            123691008,
+            97894400,
+            116998144
+          ]
+        },
+        "capture_id": "canonical-ssr-v1-2026-12-19T22-40-57-928Z-193dabab"
+      }
+    }
+  },
+  "proa_output": "Fresh owned RenderBuffer per iteration. Allocation and rendering are timed; flattening/copying, encoding, parity, hashing and output destruction are outside the render timer.",
+  "versions": {
+    "React": "19.2.4 / Bun 1.4.2",
+    "Go html/template": "go version go1.27.5 linux/amd64",
+    "Playwright": "1.61.1",
+    "Chromium": "149.0.7827.55",
+    "Gandr": "goose v2026.6 (runtime 7dae532b125a)"
+  },
+  "provenance": {
+    "harness_commit": "9ba5beb6a1d0dcd51ed4dcec3d9be5048bc8012e",
+    "dirty": true,
+    "source_sha256": "b607611725a6798bfa8d3378bdb27209c81ac9d17b685c529c7aa9ca2107b7da"
+  },
+  "commands": [
+    "bun install --frozen-lockfile (repository root, all JavaScript workspaces)",
+    "bundle check || bundle install (Rails adapter directory)",
+    "cargo build --locked --release -p proa_bench --features topcoat --bin representative_suite_bench",
+    "go build -trimpath -o benchmarks/rendering/external/go/build/canonical_suite benchmarks/rendering/external/go/suite_bench.go",
+    "python3 -m venv benchmarks/rendering/external/jinja/.venv && pip install -r benchmarks/rendering/external/jinja/requirements.txt",
+    "gradle --no-daemon --quiet installDist copyJteBinaryStaticContent (jte adapter directory)",
+    "gradle --no-daemon --quiet installDist (Rocker adapter directory)",
+    "\"bun\" \"benchmarks/rendering/canonical/run.mjs\" \"--renderers\" \"gandr,go-html-template,react\" \"--workloads\" \"cards\" \"--repeats\" \"3\" \"--out\" \"gandr/results/cards-rendering.json\""
+  ],
+  "limitations": [
+    "Renderer-only latency excludes routing, middleware, databases, HTTP transfer, hydration, and network latency.",
+    "gandr-hydration-v1: numeric data-gs-node attributes; attribute-free numeric data-gs-text spans containing only text/comments; raw output retains all hydration markup and charged bytes; fixed 4x8 component topology, prepared dynamic strings, no response cache; selected local engineering run only",
+    "Semantic DOM parity permits documented serializer metadata and whitespace differences; payload deltas remain visible.",
+    "This capture describes one machine and these eight workloads; it is not a universal application ranking."
+  ],
+  "raw_artifacts": [
+    {
+      "label": "Per-process summaries",
+      "path": "raw/canonical-ssr-v1-2026-12-19T22-40-57-928Z-193dabab/process-summaries.json.gz"
+    },
+    {
+      "label": "Result-table migration map",
+      "path": "../MIGRATION.md"
+    }
+  ]
+}

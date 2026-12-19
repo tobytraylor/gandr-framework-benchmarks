@@ -6,7 +6,10 @@
     "setup": "rust",
     "cwd": ".",
     "command": "{root}/target/release/representative_suite_bench",
-    "args": ["--framework", "{id}"]
+    "args": [
+      "--framework",
+      "{id}"
+    ]
   },
   "marko": {
     "id": "marko",
@@ -15,7 +18,9 @@
     "setup": "bun",
     "cwd": "benchmarks/rendering/external/marko",
     "command": "{bun}",
-    "args": ["suite_bench.mjs"],
+    "args": [
+      "suite_bench.mjs"
+    ],
     "package": "marko"
   },
   "react": {
@@ -25,7 +30,9 @@
     "setup": "bun",
     "cwd": "benchmarks/rendering/external/react",
     "command": "{bun}",
-    "args": ["suite_bench.mjs"],
+    "args": [
+      "suite_bench.mjs"
+    ],
     "package": "react"
   },
   "vue": {
@@ -35,7 +42,9 @@
     "setup": "bun",
     "cwd": "benchmarks/rendering/external/vue",
     "command": "{bun}",
-    "args": ["suite_bench.mjs"],
+    "args": [
+      "suite_bench.mjs"
+    ],
     "package": "vue"
   },
   "svelte": {
@@ -45,7 +54,9 @@
     "setup": "bun",
     "cwd": "benchmarks/rendering/external/svelte",
     "command": "{bun}",
-    "args": ["suite_bench.mjs"],
+    "args": [
+      "suite_bench.mjs"
+    ],
     "package": "svelte"
   },
   "rails": {
@@ -55,7 +66,11 @@
     "setup": "rails",
     "cwd": "benchmarks/rendering/external/rails",
     "command": "{bundle}",
-    "args": ["exec", "ruby", "suite_bench.rb"]
+    "args": [
+      "exec",
+      "ruby",
+      "suite_bench.rb"
+    ]
   },
   "jte": {
     "id": "jte",
@@ -82,7 +97,9 @@
     "setup": "bun",
     "cwd": "benchmarks/rendering/external/handlebars",
     "command": "{bun}",
-    "args": ["suite_bench.mjs"],
+    "args": [
+      "suite_bench.mjs"
+    ],
     "package": "handlebars"
   },
   "go-html-template": {
@@ -101,7 +118,9 @@
     "setup": "jinja2",
     "cwd": "benchmarks/rendering/external/jinja",
     "command": "{root}/benchmarks/rendering/external/jinja/.venv/bin/python3",
-    "args": ["suite_bench.py"]
+    "args": [
+      "suite_bench.py"
+    ]
   },
   "php": {
     "id": "php",
@@ -110,7 +129,9 @@
     "setup": "php",
     "cwd": "benchmarks/rendering/external/php",
     "command": "php",
-    "args": ["suite_bench.php"]
+    "args": [
+      "suite_bench.php"
+    ]
   },
   "askama": {
     "id": "askama",
@@ -119,7 +140,10 @@
     "setup": "rust",
     "cwd": ".",
     "command": "{root}/target/release/representative_suite_bench",
-    "args": ["--framework", "{id}"]
+    "args": [
+      "--framework",
+      "{id}"
+    ]
   },
   "minijinja": {
     "id": "minijinja",
@@ -128,7 +152,10 @@
     "setup": "rust",
     "cwd": ".",
     "command": "{root}/target/release/representative_suite_bench",
-    "args": ["--framework", "{id}"]
+    "args": [
+      "--framework",
+      "{id}"
+    ]
   },
   "sailfish": {
     "id": "sailfish",
@@ -137,7 +164,10 @@
     "setup": "rust",
     "cwd": ".",
     "command": "{root}/target/release/representative_suite_bench",
-    "args": ["--framework", "{id}"]
+    "args": [
+      "--framework",
+      "{id}"
+    ]
   },
   "leptos": {
     "id": "leptos",
@@ -146,7 +176,10 @@
     "setup": "rust",
     "cwd": ".",
     "command": "{root}/target/release/representative_suite_bench",
-    "args": ["--framework", "{id}"]
+    "args": [
+      "--framework",
+      "{id}"
+    ]
   },
   "dioxus": {
     "id": "dioxus",
@@ -155,7 +188,10 @@
     "setup": "rust",
     "cwd": ".",
     "command": "{root}/target/release/representative_suite_bench",
-    "args": ["--framework", "{id}"]
+    "args": [
+      "--framework",
+      "{id}"
+    ]
   },
   "topcoat": {
     "id": "topcoat",
@@ -164,7 +200,10 @@
     "setup": "rust",
     "cwd": ".",
     "command": "{root}/target/release/representative_suite_bench",
-    "args": ["--framework", "{id}"]
+    "args": [
+      "--framework",
+      "{id}"
+    ]
   },
   "astro": {
     "id": "astro",
@@ -173,8 +212,13 @@
     "setup": "bun",
     "cwd": "benchmarks/rendering/external/astro",
     "command": "{bun}",
-    "args": ["suite_bench.mjs"],
-    "build": ["{bun}", "build.mjs"],
+    "args": [
+      "suite_bench.mjs"
+    ],
+    "build": [
+      "{bun}",
+      "build.mjs"
+    ],
     "versionPackage": "astro"
   },
   "sveltekit": {
@@ -184,8 +228,13 @@
     "setup": "custom",
     "cwd": "benchmarks/rendering/external/sveltekit",
     "command": "{bun}",
-    "args": ["suite_bench.mjs"],
-    "build": ["{bun}", "render_build.mjs"],
+    "args": [
+      "suite_bench.mjs"
+    ],
+    "build": [
+      "{bun}",
+      "render_build.mjs"
+    ],
     "versionPackage": "@sveltejs/kit"
   },
   "nextjs": {
@@ -195,9 +244,17 @@
     "setup": "bun",
     "cwd": "benchmarks/rendering/external/next",
     "command": "{bun}",
-    "args": ["suite_bench.mjs"],
-    "build": ["{bun}", "build.mjs"],
-    "versionCommand": ["{bun}", "version.mjs"]
+    "args": [
+      "suite_bench.mjs"
+    ],
+    "build": [
+      "{bun}",
+      "build.mjs"
+    ],
+    "versionCommand": [
+      "{bun}",
+      "version.mjs"
+    ]
   },
   "exact": {
     "id": "exact",
@@ -206,14 +263,36 @@
     "setup": "custom",
     "cwd": "benchmarks/rendering/external/exact",
     "command": "{bun}",
-    "args": ["suite_bench.mjs"],
-    "build": ["{bun}", "build.mjs"],
+    "args": [
+      "suite_bench.mjs"
+    ],
+    "build": [
+      "{bun}",
+      "build.mjs"
+    ],
     "versionCommand": [
       "git",
       "-C",
       "../../../framework-ssr/.cache/exact",
       "rev-parse",
       "HEAD"
+    ]
+  },
+  "gandr": {
+    "id": "gandr",
+    "label": "Gandr",
+    "language": "Goose / GSX",
+    "setup": "custom",
+    "cwd": "benchmarks/rendering/external/gandr",
+    "command": "{root}/benchmarks/rendering/external/gandr/build/suite_bench",
+    "args": [],
+    "build": [
+      "python3",
+      "build.py"
+    ],
+    "versionCommand": [
+      "python3",
+      "version.py"
     ]
   }
 }

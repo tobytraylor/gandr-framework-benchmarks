@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "20261219T225134Z-e23fcca6",
+  "scope": "Local engineering comparison; one fixed 32-card page; not an official upstream full campaign",
+  "workload": "cards",
+  "cardinality": 32,
+  "rows": [
+    {
+      "id": "gandr",
+      "label": "Gandr",
+      "ssrVersion": "goose v2026.6 (runtime 7dae532b125a)",
+      "ssrMedianUs": 22.502,
+      "ssrP95Us": 23.1964,
+      "responseBytes": 39425,
+      "httpRuntime": "Native Goose / libuv; Connection: close",
+      "httpRequestsPerSecond": 5713.2,
+      "httpCpuMsPerResponse": 0.10021776008308811,
+      "httpFixedRateP50Ms": 1.63671875,
+      "httpFixedRateP99Ms": 34.923183593750004
+    },
+    {
+      "id": "go-html-template",
+      "label": "Go html/template",
+      "ssrVersion": "go version go1.27.5 linux/amd64",
+      "ssrMedianUs": 129.6515,
+      "ssrP95Us": 264.83669999999995,
+      "responseBytes": 25108,
+      "httpRuntime": "Go 1.27.5 / net/http; GOMAXPROCS=1",
+      "httpRequestsPerSecond": 4588.8,
+      "httpCpuMsPerResponse": 0.20583781336038257,
+      "httpFixedRateP50Ms": 0.838623046875,
+      "httpFixedRateP99Ms": 53.88700195312501
+    },
+    {
+      "id": "react",
+      "label": "React",
+      "ssrVersion": "19.2.4 / Bun 1.4.2",
+      "ssrMedianUs": 84.138,
+      "ssrP95Us": 787.1845999999995,
+      "responseBytes": 25202,
+      "httpRuntime": "Node v24.11.0 / node:http",
+      "httpRequestsPerSecond": 4721.6,
+      "httpCpuMsPerResponse": 0.207714777135329,
+      "httpFixedRateP50Ms": 0.93359375,
+      "httpFixedRateP99Ms": 25.764851074218765
+    }
+  ],
+  "ssrProcesses": 3,
+  "ssrIterationsPerProcess": 2000,
+  "ssrWarmupsPerProcess": 200,
+  "httpRepeats": 3,
+  "httpDurationSeconds": 5,
+  "httpConcurrency": 64,
+  "httpFixedRateRps": 2000,
+  "parityNormalization": "gandr-hydration-v1: numeric data-gs-node attributes; attribute-free numeric data-gs-text spans containing only text/comments",
+  "machineContext": "Shared local development machine; no CPU isolation claim. HTTP servers pinned to logical CPU 2.",
+  "upstream": {
+    "repository": "https://github.com/Proa-Labs/framework-benchmarks",
+    "revision": "9ba5beb6a1d0dcd51ed4dcec3d9be5048bc8012e"
+  },
+  "limitations": [
+    "Gandr fixed component topology; normal dynamic strings and props; HTML generated fresh, no cached fixture response.",
+    "Gandr hydration bytes retained and charged; browser equivalence ignores only documented numeric markers and pure text wrappers.",
+    "Renderer-only React uses Bun; HTTP React uses Node. Do not merge these timing boundaries.",
+    "Gandr transport closes each connection, while Go and React can retain HTTP connections.",
+    "Data/template preparation excluded from render timer; fresh allocation and serialization included.",
+    "Go/React retain per-process summaries; Gandr additionally retains every individual render observation.",
+    "Single cards workload is not general SSR/streaming/framework compatibility."
+  ]
+}

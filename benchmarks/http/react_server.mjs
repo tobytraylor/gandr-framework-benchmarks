@@ -53,6 +53,8 @@ const server = createServer((request, response) => {
       framework: `React ${reactVersion}`,
       nodeEnv: process.env.NODE_ENV,
       reactDomBuild: reactDomBuild(),
+      runtime: process.release?.name,
+      runtimeVersion: process.version,
       id: "canonical_pages_v1",
       workloads: {
         cards: { path: "/cards", cardinality: 32 },

@@ -1,0 +1,2398 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "captureKind": "engineering",
+  "captureId": "page-load-2026-12-19T22-41-40-844Z-4fbdf466",
+  "capturedAt": "2026-12-19T22:41:40.844Z",
+  "scenario": {
+    "id": "canonical_pages_v1",
+    "workloads": [
+      {
+        "id": "cards",
+        "label": "Component page",
+        "path": "/cards",
+        "cardinality": 32,
+        "fixedRateRps": 2000
+      },
+      {
+        "id": "products",
+        "label": "Product grid",
+        "path": "/products",
+        "cardinality": 96,
+        "fixedRateRps": 500
+      },
+      {
+        "id": "table",
+        "label": "1,000-row table",
+        "path": "/table",
+        "cardinality": 1000,
+        "fixedRateRps": 50
+      }
+    ],
+    "concurrencyModel": "one server process per engine, pinned to one core of work: Gandr one libuv loop, Proa one Tokio worker thread, Go GOMAXPROCS=1, Node single process",
+    "responseContract": "every measured response is byte-identical to the engine's parity-gated canonical dump"
+  },
+  "methodology": {
+    "protocol": "HTTP/1.1 loopback, clients request keep-alive, compression disabled; Gandr current transport replies Connection: close",
+    "javascriptMode": "production: NODE_ENV=production is set by the driver and confirmed by each JavaScript server's health endpoint; React also reports which react-dom server build it loaded",
+    "concurrencyModel": "one server process per engine, pinned to one core of work: Gandr one libuv loop, Proa one Tokio worker thread, Go GOMAXPROCS=1, Node single process",
+    "closedLoop": "64 concurrent connections issue requests back to back; throughput is completions inside the observation window",
+    "openLoop": "fixed-rate arrivals at each workload's fixed rate; latency is measured from scheduled arrival",
+    "loadGenerator": "8 forked Bun worker processes share the schedule and hash every response",
+    "cpu": "server process CPU-time delta across all threads divided by successful responses",
+    "memory": "server RSS sampled with ps every 100 ms; peak is the largest sample",
+    "validation": "every measured response is byte-identical to the engine's canonical adapter dump",
+    "preRollSeconds": 1,
+    "durationSeconds": 5,
+    "repeats": 3,
+    "warmupRequests": 24,
+    "closedLoopConcurrency": 64,
+    "generatorWorkers": 8,
+    "generatorLagP95LimitMs": 25,
+    "generatorCpuLimit": 0.8,
+    "generatorLimitedPhases": "stop the run",
+    "processLifecycle": "fresh production server process for every engine/workload/phase/repeat",
+    "executionSequence": [
+      {
+        "engine": "gandr",
+        "workload": "cards",
+        "kind": "closed",
+        "repeat": 1,
+        "port": 5594
+      },
+      {
+        "engine": "go-html-template",
+        "workload": "cards",
+        "kind": "closed",
+        "repeat": 1,
+        "port": 5596
+      },
+      {
+        "engine": "react",
+        "workload": "cards",
+        "kind": "closed",
+        "repeat": 1,
+        "port": 5595
+      },
+      {
+        "engine": "go-html-template",
+        "workload": "cards",
+        "kind": "closed",
+        "repeat": 2,
+        "port": 5596
+      },
+      {
+        "engine": "react",
+        "workload": "cards",
+        "kind": "closed",
+        "repeat": 2,
+        "port": 5595
+      },
+      {
+        "engine": "gandr",
+        "workload": "cards",
+        "kind": "closed",
+        "repeat": 2,
+        "port": 5594
+      },
+      {
+        "engine": "react",
+        "workload": "cards",
+        "kind": "closed",
+        "repeat": 3,
+        "port": 5595
+      },
+      {
+        "engine": "gandr",
+        "workload": "cards",
+        "kind": "closed",
+        "repeat": 3,
+        "port": 5594
+      },
+      {
+        "engine": "go-html-template",
+        "workload": "cards",
+        "kind": "closed",
+        "repeat": 3,
+        "port": 5596
+      },
+      {
+        "engine": "gandr",
+        "workload": "cards",
+        "kind": "open",
+        "repeat": 1,
+        "port": 5594
+      },
+      {
+        "engine": "go-html-template",
+        "workload": "cards",
+        "kind": "open",
+        "repeat": 1,
+        "port": 5596
+      },
+      {
+        "engine": "react",
+        "workload": "cards",
+        "kind": "open",
+        "repeat": 1,
+        "port": 5595
+      },
+      {
+        "engine": "go-html-template",
+        "workload": "cards",
+        "kind": "open",
+        "repeat": 2,
+        "port": 5596
+      },
+      {
+        "engine": "react",
+        "workload": "cards",
+        "kind": "open",
+        "repeat": 2,
+        "port": 5595
+      },
+      {
+        "engine": "gandr",
+        "workload": "cards",
+        "kind": "open",
+        "repeat": 2,
+        "port": 5594
+      },
+      {
+        "engine": "react",
+        "workload": "cards",
+        "kind": "open",
+        "repeat": 3,
+        "port": 5595
+      },
+      {
+        "engine": "gandr",
+        "workload": "cards",
+        "kind": "open",
+        "repeat": 3,
+        "port": 5594
+      },
+      {
+        "engine": "go-html-template",
+        "workload": "cards",
+        "kind": "open",
+        "repeat": 3,
+        "port": 5596
+      }
+    ]
+  },
+  "host": {
+    "machineId": "121ffcbbdb0f520d275143bc56e02a58a00c29e85b7b2b7abf83b911dcb41687",
+    "campaignId": null,
+    "campaignProtocol": null,
+    "machineClass": null,
+    "sourceRevision": null,
+    "nodeName": null,
+    "platform": "linux",
+    "release": "6.6.87.2-microsoft-standard-WSL2",
+    "arch": "x64",
+    "cpuModel": "Intel(R) Core(TM) i9-14900HX",
+    "logicalCpuCount": 32,
+    "totalMemoryBytes": 20967444480,
+    "node": "v26.3.0",
+    "javascriptRuntime": "Bun 1.4.2",
+    "serverCpuAffinity": "2"
+  },
+  "localScope": "cards-only engineering comparison; no full official publication claim; single-core affinity is not CPU isolation",
+  "gandrBuild": {
+    "gandrRoot": "/home/toby/dev/gandr",
+    "files": {
+      "/home/toby/dev/gandr-benchmarks/framework-benchmarks/benchmarks/rendering/external/gandr/Cards.gsx": "5dc10c2d4a53463e256aa9bb248ef752d064f9429df199e00e4f870dd4e19bbe",
+      "/home/toby/dev/gandr-benchmarks/framework-benchmarks/benchmarks/rendering/external/gandr/suite_bench.goose": "473700585f762ccc4a81d2d076caa0985e31b76ad90d20ec69e818ddcb64ff16",
+      "/home/toby/dev/gandr-benchmarks/framework-benchmarks/benchmarks/rendering/external/gandr/build.py": "2480524bd32b4d9ff1af2b1964c1ba0f98f8fa53b6f9915c221e382a3da5e173",
+      "/home/toby/dev/gandr-benchmarks/framework-benchmarks/benchmarks/rendering/external/gandr/suite_bench.build": "b83484a55515e2da14455115da9d4160cfb2f490e52b5b24717145c284a3c5b0",
+      "/home/toby/dev/gandr-benchmarks/framework-benchmarks/benchmarks/rendering/external/gandr/metrics.c": "4e253ace4fb53102513e94b44d04cf1080b42c0a137ed325a5ce538806584de6",
+      "/home/toby/dev/gandr/packages/server/transport.c": "9412176abb55e641475e4454ca4c0425b1289e3d083d33dc0e8fce50f87e528d",
+      "/home/toby/dev/gandr-benchmarks/framework-benchmarks/benchmarks/rendering/external/gandr/build/cards_model.goose": "1e5db51f601114f0f0651c6ea6fdd8a5c0717db88fa13cdcfb03554d60400d8c",
+      "/home/toby/dev/gandr-benchmarks/framework-benchmarks/benchmarks/rendering/external/gandr/build/suite_bench": "826a16288b34f3b2ccb434a0816ce3576e5d7099a2e7aaeac1af49fd1710061f",
+      "/home/toby/dev/gandr/build/gsxc": "b70aa7234037a9dee8408ea3419cd2ecde3171bf1f0e692bf23763b7d3ea7a56",
+      "/home/toby/dev/gandr/.tools/goose-v2026.6-linux-x64/goose": "cd1e768d7ebc2c3ccac7e636a88f3946912de596240028be25c4637275487ade"
+    },
+    "flags": [
+      "Goose -O2; default optimized native C"
+    ],
+    "cachedHtml": false
+  },
+  "gandrAdmission": {
+    "scope": "local adapter admission; not unchanged upstream parity",
+    "normalization": "gandr-hydration-v1: numeric data-gs-node attributes; attribute-free numeric data-gs-text spans containing only text/comments",
+    "browser": "149.0.7827.55",
+    "checks": [
+      "unmodified upstream comparison rejects hydration markers",
+      "documented hydration-only comparison matches all DOM content, classes and attributes",
+      "runtime prepared-state variation changes output and escaping",
+      "content negative control rejected",
+      "class negative control rejected",
+      "ordinary attribute negative control rejected",
+      "nontransparent span negative control rejected",
+      "invalid marker negative control rejected"
+    ],
+    "bytes": {
+      "gandr": 39425,
+      "react": 25202
+    },
+    "sha256": {
+      "gandr": "b53548f961c1d7858b4ad8e77c6113eb6e6351569d3cc4f8a1af281aae5f0585",
+      "react": "768a7a20cc8e661f7653ebb341e1750e2ee88e78b9aafe3cd667f29cb98bb8a4"
+    }
+  },
+  "source": {
+    "repositoryCommit": "9ba5beb6a1d0dcd51ed4dcec3d9be5048bc8012e",
+    "dirty": true,
+    "proaRevision": "367cc10ae520cdf00c16cb38b4ca46d4ab23ebd5",
+    "proaBranch": "main",
+    "sourceSha256": "7bd71467bb212f8e6ab5260086e301433e00ce9537d09dd89b67914c9404fbfc"
+  },
+  "engines": [
+    {
+      "id": "gandr",
+      "label": "Gandr",
+      "language": "Goose / GSX",
+      "server": "libuv; current transport closes each response",
+      "framework": "Gandr Goose v2026.6",
+      "health": {
+        "status": "ok",
+        "engine": "gandr",
+        "framework": "Gandr Goose v2026.6",
+        "id": "canonical_pages_v1",
+        "workerThreads": 1,
+        "workloads": {
+          "cards": {
+            "path": "/cards",
+            "cardinality": 32
+          }
+        },
+        "renderPath": "Normal generated GSX html into fresh owned Goose builder; generic Gandr libuv transport; Connection close"
+      },
+      "workloads": {
+        "cards": {
+          "canonicalDump": {
+            "bytes": 39425,
+            "sha256": "b53548f961c1d7858b4ad8e77c6113eb6e6351569d3cc4f8a1af281aae5f0585"
+          },
+          "parity": {
+            "bytes": 39425,
+            "sha256": "b53548f961c1d7858b4ad8e77c6113eb6e6351569d3cc4f8a1af281aae5f0585",
+            "byteIdenticalToCanonicalDump": true
+          },
+          "phases": [
+            {
+              "mode": "closed",
+              "offeredRps": null,
+              "concurrency": 64,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 31865,
+              "sentRequests": 26580,
+              "successfulRequests": 26580,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 5316,
+              "steadyStateCompletedResponses": 26581,
+              "completionThroughputRps": 5316.2,
+              "phaseWallMs": 6025.560302734375,
+              "maxObservedInFlight": 64,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 26580,
+                  "min": 0.517333984375,
+                  "mean": 6.20687894225569,
+                  "p50": 2.990478515625,
+                  "p95": 20.6951171875,
+                  "p99": 28.607229003906205,
+                  "max": 52.8095703125
+                },
+                "complete": {
+                  "count": 26580,
+                  "min": 0.840087890625,
+                  "mean": 11.904286422327642,
+                  "p50": 4.5130615234375,
+                  "p95": 50.0881591796875,
+                  "p99": 77.8775561523437,
+                  "max": 106.530029296875
+                },
+                "scheduledFirstByte": {
+                  "count": 26580,
+                  "min": 0.517578125,
+                  "mean": 6.207309779733352,
+                  "p50": 2.9908447265625,
+                  "p95": 20.69559326171875,
+                  "p99": 28.607229003906205,
+                  "max": 52.809814453125
+                },
+                "scheduledComplete": {
+                  "count": 26580,
+                  "min": 0.84033203125,
+                  "mean": 11.904717259805304,
+                  "p50": 4.5133056640625,
+                  "p95": 50.08839111328125,
+                  "p99": 77.8778002929687,
+                  "max": 106.5302734375
+                },
+                "schedulerLag": {
+                  "count": 26580,
+                  "min": 0,
+                  "mean": 0.0004308374776617758,
+                  "p50": 0.000244140625,
+                  "p95": 0.00048828125,
+                  "p99": 0.0029296875,
+                  "max": 0.794189453125
+                }
+              },
+              "responseBytes": {
+                "count": 26580,
+                "min": 39425,
+                "mean": 39425,
+                "p50": 39425,
+                "p95": 39425,
+                "p99": 39425,
+                "max": 39425
+              },
+              "cpu": {
+                "processCpuTimeMs": 3267.849,
+                "averageCpuPercent": 54.23311419714882,
+                "averageCpuCores": 0.5423311419714882,
+                "cpuMsPerSuccessfulRequest": 0.10255292640828496,
+                "sampledCpuPercent": {
+                  "count": 61,
+                  "min": 0,
+                  "mean": 44.683606557377054,
+                  "p50": 48.8,
+                  "p95": 51.2,
+                  "p99": 51.3,
+                  "max": 51.3
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 3215360,
+                "averageRssBytes": 5482193.836065574,
+                "peakSampledRssBytes": 5902336,
+                "peakRssGrowthBytes": 2686976,
+                "sampleCount": 61
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 29007332,
+                "wallMs": 6071.760649,
+                "averageCores": 4.777416910328541,
+                "busiestWorkerUtilization": 0.6180452272593456,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 65,
+                "timeWaitAtStart": 65,
+                "waitedMs": 4.5697340000000395
+              },
+              "repeat": 1
+            },
+            {
+              "mode": "closed",
+              "offeredRps": null,
+              "concurrency": 64,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 34662,
+              "sentRequests": 28566,
+              "successfulRequests": 28566,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 5713.2,
+              "steadyStateCompletedResponses": 28566,
+              "completionThroughputRps": 5713.2,
+              "phaseWallMs": 6025.49072265625,
+              "maxObservedInFlight": 64,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 28566,
+                  "min": 0.533203125,
+                  "mean": 5.822800313993253,
+                  "p50": 2.714599609375,
+                  "p95": 19.36566162109375,
+                  "p99": 27.152917480468695,
+                  "max": 49.4912109375
+                },
+                "complete": {
+                  "count": 28566,
+                  "min": 0.934814453125,
+                  "mean": 11.105090155117754,
+                  "p50": 4.125244140625,
+                  "p95": 45.704833984375,
+                  "p99": 69.68802490234373,
+                  "max": 91.03369140625
+                },
+                "scheduledFirstByte": {
+                  "count": 28566,
+                  "min": 0.533447265625,
+                  "mean": 5.823113604719662,
+                  "p50": 2.71484375,
+                  "p95": 19.36590576171875,
+                  "p99": 27.152917480468695,
+                  "max": 49.491455078125
+                },
+                "scheduledComplete": {
+                  "count": 28566,
+                  "min": 0.93505859375,
+                  "mean": 11.105403445844164,
+                  "p50": 4.1253662109375,
+                  "p95": 45.70501708984375,
+                  "p99": 69.68811035156249,
+                  "max": 91.033935546875
+                },
+                "schedulerLag": {
+                  "count": 28566,
+                  "min": 0,
+                  "mean": 0.0003132907264098929,
+                  "p50": 0.000244140625,
+                  "p95": 0.00048828125,
+                  "p99": 0.0029296875,
+                  "max": 0.212890625
+                }
+              },
+              "responseBytes": {
+                "count": 28566,
+                "min": 39425,
+                "mean": 39425,
+                "p50": 39425,
+                "p95": 39425,
+                "p99": 39425,
+                "max": 39425
+              },
+              "cpu": {
+                "processCpuTimeMs": 3473.748,
+                "averageCpuPercent": 57.65087293120333,
+                "averageCpuCores": 0.5765087293120333,
+                "cpuMsPerSuccessfulRequest": 0.10021776008308811,
+                "sampledCpuPercent": {
+                  "count": 61,
+                  "min": 0,
+                  "mean": 46.52295081967214,
+                  "p50": 50.4,
+                  "p95": 53.9,
+                  "p99": 54.04,
+                  "max": 54.1
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 3670016,
+                "averageRssBytes": 5528727.081967213,
+                "peakSampledRssBytes": 5828608,
+                "peakRssGrowthBytes": 2158592,
+                "sampleCount": 61
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 27266537,
+                "wallMs": 6075.232522000006,
+                "averageCores": 4.4881470628919535,
+                "busiestWorkerUtilization": 0.5856203836011787,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 418,
+                "timeWaitAtStart": 418,
+                "waitedMs": 5.284826000002795
+              },
+              "repeat": 2
+            },
+            {
+              "mode": "closed",
+              "offeredRps": null,
+              "concurrency": 64,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 39653,
+              "sentRequests": 33133,
+              "successfulRequests": 33133,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 6626.6,
+              "steadyStateCompletedResponses": 33133,
+              "completionThroughputRps": 6626.6,
+              "phaseWallMs": 6014.739990234375,
+              "maxObservedInFlight": 64,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 33133,
+                  "min": 0.580322265625,
+                  "mean": 5.796678135693172,
+                  "p50": 4.59619140625,
+                  "p95": 14.375439453124999,
+                  "p99": 20.00640625,
+                  "max": 42.645751953125
+                },
+                "complete": {
+                  "count": 33133,
+                  "min": 0.983154296875,
+                  "mean": 9.539755073008312,
+                  "p50": 6.97509765625,
+                  "p95": 25.017968749999998,
+                  "p99": 44.793837890625,
+                  "max": 79.94091796875
+                },
+                "scheduledFirstByte": {
+                  "count": 33133,
+                  "min": 0.580322265625,
+                  "mean": 5.797259753776446,
+                  "p50": 4.5966796875,
+                  "p95": 14.375830078124999,
+                  "p99": 20.006572265625003,
+                  "max": 42.64599609375
+                },
+                "scheduledComplete": {
+                  "count": 33133,
+                  "min": 0.9833984375,
+                  "mean": 9.540336691091586,
+                  "p50": 6.9755859375,
+                  "p95": 25.018212890624998,
+                  "p99": 44.810537109375005,
+                  "max": 79.941162109375
+                },
+                "schedulerLag": {
+                  "count": 33133,
+                  "min": 0,
+                  "mean": 0.0005816180832742281,
+                  "p50": 0.000244140625,
+                  "p95": 0.00048828125,
+                  "p99": 0.0029296875,
+                  "max": 3.7294921875
+                }
+              },
+              "responseBytes": {
+                "count": 33133,
+                "min": 39425,
+                "mean": 39425,
+                "p50": 39425,
+                "p95": 39425,
+                "p99": 39425,
+                "max": 39425
+              },
+              "cpu": {
+                "processCpuTimeMs": 3972.737,
+                "averageCpuPercent": 66.05002055700159,
+                "averageCpuCores": 0.6605002055700159,
+                "cpuMsPerSuccessfulRequest": 0.10018755201371901,
+                "sampledCpuPercent": {
+                  "count": 61,
+                  "min": 0,
+                  "mean": 52.47213114754099,
+                  "p50": 58.1,
+                  "p95": 61.5,
+                  "p99": 61.94,
+                  "max": 62
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 3670016,
+                "averageRssBytes": 5402825.442622951,
+                "peakSampledRssBytes": 5672960,
+                "peakRssGrowthBytes": 2002944,
+                "sampleCount": 61
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 30615363,
+                "wallMs": 6064.625744999998,
+                "averageCores": 5.0481866956491,
+                "busiestWorkerUtilization": 0.6431656525688515,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 130,
+                "timeWaitAtStart": 130,
+                "waitedMs": 3.4992029999848455
+              },
+              "repeat": 3
+            },
+            {
+              "mode": "open",
+              "offeredRps": 2000,
+              "concurrency": null,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 12000,
+              "sentRequests": 10000,
+              "successfulRequests": 10000,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 2000,
+              "steadyStateCompletedResponses": 10000,
+              "completionThroughputRps": 2000,
+              "phaseWallMs": 6009.042236328125,
+              "maxObservedInFlight": 170,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 10000,
+                  "min": 0.5341796875,
+                  "mean": 4.033587377929687,
+                  "p50": 1.104736328125,
+                  "p95": 22.26340332031247,
+                  "p99": 52.358142089843774,
+                  "max": 84.62841796875
+                },
+                "complete": {
+                  "count": 10000,
+                  "min": 0.93310546875,
+                  "mean": 5.921242700195313,
+                  "p50": 1.763427734375,
+                  "p95": 33.16700439453122,
+                  "p99": 67.26358886718752,
+                  "max": 104.3212890625
+                },
+                "scheduledFirstByte": {
+                  "count": 10000,
+                  "min": 0.534912109375,
+                  "mean": 4.094341918945313,
+                  "p50": 1.1195068359375,
+                  "p95": 22.302331542968727,
+                  "p99": 52.479233398437515,
+                  "max": 84.6298828125
+                },
+                "scheduledComplete": {
+                  "count": 10000,
+                  "min": 0.933349609375,
+                  "mean": 5.981997241210937,
+                  "p50": 1.7841796875,
+                  "p95": 33.35377197265621,
+                  "p99": 67.5788159179688,
+                  "max": 104.413330078125
+                },
+                "schedulerLag": {
+                  "count": 10000,
+                  "min": 0,
+                  "mean": 0.060754541015625,
+                  "p50": 0.001220703125,
+                  "p95": 0.07886962890624982,
+                  "p99": 1.648666992187505,
+                  "max": 12.148681640625
+                }
+              },
+              "responseBytes": {
+                "count": 10000,
+                "min": 39425,
+                "mean": 39425,
+                "p50": 39425,
+                "p95": 39425,
+                "p99": 39425,
+                "max": 39425
+              },
+              "cpu": {
+                "processCpuTimeMs": 1491.503,
+                "averageCpuPercent": 24.820977143129472,
+                "averageCpuCores": 0.24820977143129472,
+                "cpuMsPerSuccessfulRequest": 0.12429191666666665,
+                "sampledCpuPercent": {
+                  "count": 60,
+                  "min": 0,
+                  "mean": 19.915000000000003,
+                  "p50": 22.1,
+                  "p95": 23.1,
+                  "p99": 23.2,
+                  "max": 23.2
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 3407872,
+                "averageRssBytes": 3751116.8,
+                "peakSampledRssBytes": 8110080,
+                "peakRssGrowthBytes": 4702208,
+                "sampleCount": 60
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 36840436,
+                "wallMs": 6058.540985,
+                "averageCores": 6.0807438773148785,
+                "busiestWorkerUtilization": 0.7719338562237933,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 151,
+                "timeWaitAtStart": 151,
+                "waitedMs": 4.079482000001008
+              },
+              "repeat": 1
+            },
+            {
+              "mode": "open",
+              "offeredRps": 2000,
+              "concurrency": null,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 12000,
+              "sentRequests": 10000,
+              "successfulRequests": 10000,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 2000,
+              "steadyStateCompletedResponses": 10001,
+              "completionThroughputRps": 2000.2,
+              "phaseWallMs": 6000.5537109375,
+              "maxObservedInFlight": 15,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 10000,
+                  "min": 0.5361328125,
+                  "mean": 1.2143343994140625,
+                  "p50": 1.007080078125,
+                  "p95": 2.6499877929687488,
+                  "p99": 3.9921923828125,
+                  "max": 9.39111328125
+                },
+                "complete": {
+                  "count": 10000,
+                  "min": 0.8681640625,
+                  "mean": 1.8804968505859374,
+                  "p50": 1.604736328125,
+                  "p95": 3.681958007812499,
+                  "p99": 5.231108398437514,
+                  "max": 10.623046875
+                },
+                "scheduledFirstByte": {
+                  "count": 10000,
+                  "min": 0.53662109375,
+                  "mean": 1.2923201416015626,
+                  "p50": 1.03125,
+                  "p95": 2.954833984375,
+                  "p99": 4.457287597656251,
+                  "max": 9.68994140625
+                },
+                "scheduledComplete": {
+                  "count": 10000,
+                  "min": 0.86865234375,
+                  "mean": 1.9584825927734375,
+                  "p50": 1.63671875,
+                  "p95": 3.9216308593749964,
+                  "p99": 5.5845410156250015,
+                  "max": 10.623779296875
+                },
+                "schedulerLag": {
+                  "count": 10000,
+                  "min": 0,
+                  "mean": 0.0779857421875,
+                  "p50": 0.0009765625,
+                  "p95": 0.19243164062499574,
+                  "p99": 2.0831787109375037,
+                  "max": 5.769287109375
+                }
+              },
+              "responseBytes": {
+                "count": 10000,
+                "min": 39425,
+                "mean": 39425,
+                "p50": 39425,
+                "p95": 39425,
+                "p99": 39425,
+                "max": 39425
+              },
+              "cpu": {
+                "processCpuTimeMs": 1420.677,
+                "averageCpuPercent": 23.67576507832041,
+                "averageCpuCores": 0.2367576507832041,
+                "cpuMsPerSuccessfulRequest": 0.11838974999999999,
+                "sampledCpuPercent": {
+                  "count": 61,
+                  "min": 0,
+                  "mean": 18.455737704918032,
+                  "p50": 20.6,
+                  "p95": 22.1,
+                  "p99": 22.2,
+                  "max": 22.2
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 3407872,
+                "averageRssBytes": 3407872,
+                "peakSampledRssBytes": 3407872,
+                "peakRssGrowthBytes": 0,
+                "sampleCount": 61
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 36573828,
+                "wallMs": 6049.775802999968,
+                "averageCores": 6.045484856127022,
+                "busiestWorkerUtilization": 0.7803562469121308,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 681,
+                "timeWaitAtStart": 681,
+                "waitedMs": 8.313634999969508
+              },
+              "repeat": 2
+            },
+            {
+              "mode": "open",
+              "offeredRps": 2000,
+              "concurrency": null,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 12000,
+              "sentRequests": 10000,
+              "successfulRequests": 10000,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 2000,
+              "steadyStateCompletedResponses": 10000,
+              "completionThroughputRps": 2000,
+              "phaseWallMs": 6001.03369140625,
+              "maxObservedInFlight": 101,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 10000,
+                  "min": 0.47802734375,
+                  "mean": 1.6936050537109375,
+                  "p50": 0.962646484375,
+                  "p95": 2.985266113281244,
+                  "p99": 27.4645874023438,
+                  "max": 54.843505859375
+                },
+                "complete": {
+                  "count": 10000,
+                  "min": 0.83740234375,
+                  "mean": 2.41087275390625,
+                  "p50": 1.5714111328125,
+                  "p95": 4.1108398437499964,
+                  "p99": 31.819877929687582,
+                  "max": 60.718505859375
+                },
+                "scheduledFirstByte": {
+                  "count": 10000,
+                  "min": 0.501708984375,
+                  "mean": 1.827046875,
+                  "p50": 0.986328125,
+                  "p95": 3.3603515624999964,
+                  "p99": 30.43378173828129,
+                  "max": 78.464599609375
+                },
+                "scheduledComplete": {
+                  "count": 10000,
+                  "min": 0.837646484375,
+                  "mean": 2.5443145751953127,
+                  "p50": 1.599609375,
+                  "p95": 4.405432128906248,
+                  "p99": 34.923183593750004,
+                  "max": 82.84228515625
+                },
+                "schedulerLag": {
+                  "count": 10000,
+                  "min": 0,
+                  "mean": 0.1334418212890625,
+                  "p50": 0.0009765625,
+                  "p95": 0.44069824218749964,
+                  "p99": 2.3709765625000028,
+                  "max": 38.7451171875
+                }
+              },
+              "responseBytes": {
+                "count": 10000,
+                "min": 39425,
+                "mean": 39425,
+                "p50": 39425,
+                "p95": 39425,
+                "p99": 39425,
+                "max": 39425
+              },
+              "cpu": {
+                "processCpuTimeMs": 1370.242,
+                "averageCpuPercent": 22.83343287944289,
+                "averageCpuCores": 0.2283343287944289,
+                "cpuMsPerSuccessfulRequest": 0.11418683333333333,
+                "sampledCpuPercent": {
+                  "count": 60,
+                  "min": 0,
+                  "mean": 17.736666666666668,
+                  "p50": 19.5,
+                  "p95": 21.305,
+                  "p99": 21.441,
+                  "max": 21.5
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 3670016,
+                "averageRssBytes": 3659093.3333333335,
+                "peakSampledRssBytes": 3932160,
+                "peakRssGrowthBytes": 262144,
+                "sampleCount": 60
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 36717819,
+                "wallMs": 6050.387789,
+                "averageCores": 6.068672005909338,
+                "busiestWorkerUtilization": 0.7664557061957795,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 150,
+                "timeWaitAtStart": 150,
+                "waitedMs": 3.476115999976173
+              },
+              "repeat": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "go-html-template",
+      "label": "Go html/template",
+      "language": "Go",
+      "server": "net/http",
+      "framework": "Go html/template go1.27.5",
+      "health": {
+        "engine": "go-html-template",
+        "framework": "Go html/template go1.27.5",
+        "gomaxprocs": 1,
+        "id": "canonical_pages_v1",
+        "renderPath": "html/template Execute into net/http ResponseWriter; fresh response per request",
+        "status": "ok",
+        "workloads": {
+          "cards": {
+            "cardinality": 32,
+            "path": "/cards"
+          },
+          "products": {
+            "cardinality": 96,
+            "path": "/products"
+          },
+          "table": {
+            "cardinality": 1000,
+            "path": "/table"
+          }
+        }
+      },
+      "workloads": {
+        "cards": {
+          "canonicalDump": {
+            "bytes": 25108,
+            "sha256": "2f72d99c8984b5ec59ac03559a84e478d3439a45666c10d7174cfe711604e0d3"
+          },
+          "parity": {
+            "bytes": 25108,
+            "sha256": "2f72d99c8984b5ec59ac03559a84e478d3439a45666c10d7174cfe711604e0d3",
+            "byteIdenticalToCanonicalDump": true
+          },
+          "phases": [
+            {
+              "mode": "closed",
+              "offeredRps": null,
+              "concurrency": 64,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 27604,
+              "sentRequests": 22944,
+              "successfulRequests": 22944,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 4588.8,
+              "steadyStateCompletedResponses": 22944,
+              "completionThroughputRps": 4588.8,
+              "phaseWallMs": 6012.5078125,
+              "maxObservedInFlight": 64,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 22944,
+                  "min": 0.32958984375,
+                  "mean": 13.582582449813268,
+                  "p50": 13.4315185546875,
+                  "p95": 22.523571777343747,
+                  "p99": 25.852944335937497,
+                  "max": 30.209228515625
+                },
+                "complete": {
+                  "count": 22944,
+                  "min": 0.60791015625,
+                  "mean": 13.883617863994264,
+                  "p50": 13.7186279296875,
+                  "p95": 22.80576171875,
+                  "p99": 26.20336181640625,
+                  "max": 31.24609375
+                },
+                "scheduledFirstByte": {
+                  "count": 22944,
+                  "min": 0.329833984375,
+                  "mean": 13.582835507359631,
+                  "p50": 13.4322509765625,
+                  "p95": 22.5238525390625,
+                  "p99": 25.85304931640625,
+                  "max": 30.20947265625
+                },
+                "scheduledComplete": {
+                  "count": 22944,
+                  "min": 0.608154296875,
+                  "mean": 13.883870921540627,
+                  "p50": 13.71875,
+                  "p95": 22.805798339843747,
+                  "p99": 26.2037451171875,
+                  "max": 31.246337890625
+                },
+                "schedulerLag": {
+                  "count": 22944,
+                  "min": 0,
+                  "mean": 0.00025305754636288354,
+                  "p50": 0.000244140625,
+                  "p95": 0.00048828125,
+                  "p99": 0.001953125,
+                  "max": 0.132080078125
+                }
+              },
+              "responseBytes": {
+                "count": 22944,
+                "min": 25108,
+                "mean": 25108,
+                "p50": 25108,
+                "p95": 25108,
+                "p99": 25108,
+                "max": 25108
+              },
+              "cpu": {
+                "processCpuTimeMs": 5681.947,
+                "averageCpuPercent": 94.50211421242956,
+                "averageCpuCores": 0.9450211421242956,
+                "cpuMsPerSuccessfulRequest": 0.20583781336038257,
+                "sampledCpuPercent": {
+                  "count": 61,
+                  "min": 0,
+                  "mean": 4.3213114754098365,
+                  "p50": 4.4,
+                  "p95": 8.1,
+                  "p99": 8.44,
+                  "max": 8.5
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 11796480,
+                "averageRssBytes": 17198365.37704918,
+                "peakSampledRssBytes": 17301504,
+                "peakRssGrowthBytes": 5505024,
+                "sampleCount": 61
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 11488221,
+                "wallMs": 6062.503823999999,
+                "averageCores": 1.8949630933874033,
+                "busiestWorkerUtilization": 0.24338982668866824,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 2084,
+                "timeWaitAtStart": 40,
+                "waitedMs": 59781.174309999995
+              },
+              "repeat": 1
+            },
+            {
+              "mode": "closed",
+              "offeredRps": null,
+              "concurrency": 64,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 27406,
+              "sentRequests": 22887,
+              "successfulRequests": 22887,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 4577.4,
+              "steadyStateCompletedResponses": 22888,
+              "completionThroughputRps": 4577.6,
+              "phaseWallMs": 6013.3212890625,
+              "maxObservedInFlight": 64,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 22887,
+                  "min": 0.3505859375,
+                  "mean": 13.609669009870505,
+                  "p50": 13.446533203125,
+                  "p95": 22.539501953125004,
+                  "p99": 26.149848632812496,
+                  "max": 35.141845703125
+                },
+                "complete": {
+                  "count": 22887,
+                  "min": 0.611083984375,
+                  "mean": 13.922573521455275,
+                  "p50": 13.72900390625,
+                  "p95": 22.9067626953125,
+                  "p99": 26.571093749999996,
+                  "max": 35.5087890625
+                },
+                "scheduledFirstByte": {
+                  "count": 22887,
+                  "min": 0.3505859375,
+                  "mean": 13.609971329504058,
+                  "p50": 13.44677734375,
+                  "p95": 22.539575195312505,
+                  "p99": 26.150058593749996,
+                  "max": 35.14208984375
+                },
+                "scheduledComplete": {
+                  "count": 22887,
+                  "min": 0.611083984375,
+                  "mean": 13.922875841088828,
+                  "p50": 13.729248046875,
+                  "p95": 22.9070068359375,
+                  "p99": 26.571303710937496,
+                  "max": 35.509033203125
+                },
+                "schedulerLag": {
+                  "count": 22887,
+                  "min": 0,
+                  "mean": 0.0003023196335528903,
+                  "p50": 0.000244140625,
+                  "p95": 0.000244140625,
+                  "p99": 0.001953125,
+                  "max": 2.02099609375
+                }
+              },
+              "responseBytes": {
+                "count": 22887,
+                "min": 25108,
+                "mean": 25108,
+                "p50": 25108,
+                "p95": 25108,
+                "p99": 25108,
+                "max": 25108
+              },
+              "cpu": {
+                "processCpuTimeMs": 5682.914,
+                "averageCpuPercent": 94.50541101697874,
+                "averageCpuCores": 0.9450541101697874,
+                "cpuMsPerSuccessfulRequest": 0.20736021309202363,
+                "sampledCpuPercent": {
+                  "count": 60,
+                  "min": 0,
+                  "mean": 76.31000000000002,
+                  "p50": 83.4,
+                  "p95": 88.51,
+                  "p99": 88.741,
+                  "max": 88.8
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 11796480,
+                "averageRssBytes": 17172480,
+                "peakSampledRssBytes": 17301504,
+                "peakRssGrowthBytes": 5505024,
+                "sampleCount": 60
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 10710160,
+                "wallMs": 6063.223312000002,
+                "averageCores": 1.7664135805130308,
+                "busiestWorkerUtilization": 0.22786592119824065,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 216,
+                "timeWaitAtStart": 216,
+                "waitedMs": 4.257938000009744
+              },
+              "repeat": 2
+            },
+            {
+              "mode": "closed",
+              "offeredRps": null,
+              "concurrency": 64,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 27816,
+              "sentRequests": 23197,
+              "successfulRequests": 23197,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 4639.4,
+              "steadyStateCompletedResponses": 23196,
+              "completionThroughputRps": 4639.2,
+              "phaseWallMs": 6012.304443359375,
+              "maxObservedInFlight": 64,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 23197,
+                  "min": 0.2724609375,
+                  "mean": 13.422307437384145,
+                  "p50": 13.386474609375,
+                  "p95": 21.95390625,
+                  "p99": 24.664492187500002,
+                  "max": 33.107177734375
+                },
+                "complete": {
+                  "count": 23197,
+                  "min": 0.541259765625,
+                  "mean": 13.731102050591806,
+                  "p50": 13.71142578125,
+                  "p95": 22.273095703125,
+                  "p99": 25.00781250000001,
+                  "max": 33.424072265625
+                },
+                "scheduledFirstByte": {
+                  "count": 23197,
+                  "min": 0.2724609375,
+                  "mean": 13.422535264780333,
+                  "p50": 13.38671875,
+                  "p95": 21.9541015625,
+                  "p99": 24.664736328125002,
+                  "max": 33.107421875
+                },
+                "scheduledComplete": {
+                  "count": 23197,
+                  "min": 0.541259765625,
+                  "mean": 13.731329877987994,
+                  "p50": 13.71142578125,
+                  "p95": 22.273095703125,
+                  "p99": 25.00782226562501,
+                  "max": 33.42431640625
+                },
+                "schedulerLag": {
+                  "count": 23197,
+                  "min": 0,
+                  "mean": 0.00022782739618808467,
+                  "p50": 0.000244140625,
+                  "p95": 0.000244140625,
+                  "p99": 0.00244140625,
+                  "max": 0.045166015625
+                }
+              },
+              "responseBytes": {
+                "count": 23197,
+                "min": 25108,
+                "mean": 25108,
+                "p50": 25108,
+                "p95": 25108,
+                "p99": 25108,
+                "max": 25108
+              },
+              "cpu": {
+                "processCpuTimeMs": 5666.22,
+                "averageCpuPercent": 94.24373055922631,
+                "averageCpuCores": 0.942437305592263,
+                "cpuMsPerSuccessfulRequest": 0.20370362381363244,
+                "sampledCpuPercent": {
+                  "count": 60,
+                  "min": 0,
+                  "mean": 4.288333333333333,
+                  "p50": 4.35,
+                  "p95": 8.01,
+                  "p99": 8.341000000000001,
+                  "max": 8.4
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 11796480,
+                "averageRssBytes": 17315225.6,
+                "peakSampledRssBytes": 17780736,
+                "peakRssGrowthBytes": 5984256,
+                "sampleCount": 60
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 11314680,
+                "wallMs": 6061.866183000006,
+                "averageCores": 1.8665341098639012,
+                "busiestWorkerUtilization": 0.23864792857917896,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 2152,
+                "timeWaitAtStart": 913,
+                "waitedMs": 59878.950964999996
+              },
+              "repeat": 3
+            },
+            {
+              "mode": "open",
+              "offeredRps": 2000,
+              "concurrency": null,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 12000,
+              "sentRequests": 10000,
+              "successfulRequests": 10000,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 2000,
+              "steadyStateCompletedResponses": 9998,
+              "completionThroughputRps": 1999.6,
+              "phaseWallMs": 6002.802734375,
+              "maxObservedInFlight": 322,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 10000,
+                  "min": 0.2685546875,
+                  "mean": 9.304658935546875,
+                  "p50": 0.612548828125,
+                  "p95": 57.660107421875,
+                  "p99": 110.8975390625,
+                  "max": 201.417236328125
+                },
+                "complete": {
+                  "count": 10000,
+                  "min": 0.470703125,
+                  "mean": 14.550509448242188,
+                  "p50": 0.986328125,
+                  "p95": 88.98009033203101,
+                  "p99": 205.14829101562503,
+                  "max": 297.798583984375
+                },
+                "scheduledFirstByte": {
+                  "count": 10000,
+                  "min": 0.269287109375,
+                  "mean": 9.403902685546875,
+                  "p50": 0.62890625,
+                  "p95": 58.00141601562496,
+                  "p99": 110.9167895507815,
+                  "max": 201.41796875
+                },
+                "scheduledComplete": {
+                  "count": 10000,
+                  "min": 0.470947265625,
+                  "mean": 14.649753198242188,
+                  "p50": 1.0087890625,
+                  "p95": 89.62099609374991,
+                  "p99": 205.15114257812508,
+                  "max": 297.79931640625
+                },
+                "schedulerLag": {
+                  "count": 10000,
+                  "min": 0,
+                  "mean": 0.09924375,
+                  "p50": 0.0009765625,
+                  "p95": 0.23764648437499858,
+                  "p99": 2.3149267578125103,
+                  "max": 19.91650390625
+                }
+              },
+              "responseBytes": {
+                "count": 10000,
+                "min": 25108,
+                "mean": 25108,
+                "p50": 25108,
+                "p95": 25108,
+                "p99": 25108,
+                "max": 25108
+              },
+              "cpu": {
+                "processCpuTimeMs": 3452.398,
+                "averageCpuPercent": 57.513101009131475,
+                "averageCpuCores": 0.5751310100913147,
+                "cpuMsPerSuccessfulRequest": 0.2876998333333333,
+                "sampledCpuPercent": {
+                  "count": 61,
+                  "min": 0,
+                  "mean": 2.637704918032787,
+                  "p50": 2.7,
+                  "p95": 4.9,
+                  "p99": 5.14,
+                  "max": 5.2
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 11796480,
+                "averageRssBytes": 19560145.836065575,
+                "peakSampledRssBytes": 26337280,
+                "peakRssGrowthBytes": 14540800,
+                "sampleCount": 61
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 34491518,
+                "wallMs": 6053.24121800001,
+                "averageCores": 5.698024704093321,
+                "busiestWorkerUtilization": 0.7472704559872761,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 2144,
+                "timeWaitAtStart": 422,
+                "waitedMs": 59798.62293200003
+              },
+              "repeat": 1
+            },
+            {
+              "mode": "open",
+              "offeredRps": 2000,
+              "concurrency": null,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 12000,
+              "sentRequests": 10000,
+              "successfulRequests": 10000,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 2000,
+              "steadyStateCompletedResponses": 10002,
+              "completionThroughputRps": 2000.4,
+              "phaseWallMs": 6000.1396484375,
+              "maxObservedInFlight": 19,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 10000,
+                  "min": 0.2373046875,
+                  "mean": 0.7038291259765626,
+                  "p50": 0.494873046875,
+                  "p95": 1.9978027343749964,
+                  "p99": 4.429934082031256,
+                  "max": 12.52197265625
+                },
+                "complete": {
+                  "count": 10000,
+                  "min": 0.46240234375,
+                  "mean": 1.062126513671875,
+                  "p50": 0.8251953125,
+                  "p95": 2.60010986328125,
+                  "p99": 5.177827148437507,
+                  "max": 13.055908203125
+                },
+                "scheduledFirstByte": {
+                  "count": 10000,
+                  "min": 0.237548828125,
+                  "mean": 0.7757920654296875,
+                  "p50": 0.5028076171875,
+                  "p95": 2.340893554687499,
+                  "p99": 4.950910644531266,
+                  "max": 15.483642578125
+                },
+                "scheduledComplete": {
+                  "count": 10000,
+                  "min": 0.462890625,
+                  "mean": 1.134089453125,
+                  "p50": 0.837158203125,
+                  "p95": 2.849816894531247,
+                  "p99": 5.435236816406254,
+                  "max": 15.806884765625
+                },
+                "schedulerLag": {
+                  "count": 10000,
+                  "min": 0,
+                  "mean": 0.071962939453125,
+                  "p50": 0.000732421875,
+                  "p95": 0.2568115234374968,
+                  "p99": 1.8757421875000002,
+                  "max": 14.7109375
+                }
+              },
+              "responseBytes": {
+                "count": 10000,
+                "min": 25108,
+                "mean": 25108,
+                "p50": 25108,
+                "p95": 25108,
+                "p99": 25108,
+                "max": 25108
+              },
+              "cpu": {
+                "processCpuTimeMs": 3229.611,
+                "averageCpuPercent": 53.825597223241715,
+                "averageCpuCores": 0.5382559722324172,
+                "cpuMsPerSuccessfulRequest": 0.26913424999999996,
+                "sampledCpuPercent": {
+                  "count": 59,
+                  "min": 3.1,
+                  "mean": 42.98305084745762,
+                  "p50": 47.1,
+                  "p95": 50.5,
+                  "p99": 50.6,
+                  "max": 50.6
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 11796480,
+                "averageRssBytes": 16159622.508474575,
+                "peakSampledRssBytes": 16252928,
+                "peakRssGrowthBytes": 4456448,
+                "sampleCount": 59
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 33244583,
+                "wallMs": 6049.657816999999,
+                "averageCores": 5.495283205370755,
+                "busiestWorkerUtilization": 0.6960124389402338,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 519,
+                "timeWaitAtStart": 519,
+                "waitedMs": 4.244028999994043
+              },
+              "repeat": 2
+            },
+            {
+              "mode": "open",
+              "offeredRps": 2000,
+              "concurrency": null,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 12000,
+              "sentRequests": 10000,
+              "successfulRequests": 10000,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 2000,
+              "steadyStateCompletedResponses": 10000,
+              "completionThroughputRps": 2000,
+              "phaseWallMs": 6001.8701171875,
+              "maxObservedInFlight": 113,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 10000,
+                  "min": 0.235107421875,
+                  "mean": 1.525426123046875,
+                  "p50": 0.48876953125,
+                  "p95": 2.5597167968749943,
+                  "p99": 52.85686035156253,
+                  "max": 83.10791015625
+                },
+                "complete": {
+                  "count": 10000,
+                  "min": 0.467529296875,
+                  "mean": 1.89685185546875,
+                  "p50": 0.8280029296875,
+                  "p95": 3.0703613281249993,
+                  "p99": 53.78086181640626,
+                  "max": 83.919677734375
+                },
+                "scheduledFirstByte": {
+                  "count": 10000,
+                  "min": 0.237548828125,
+                  "mean": 1.5993479248046876,
+                  "p50": 0.49755859375,
+                  "p95": 2.867663574218743,
+                  "p99": 53.03766357421878,
+                  "max": 93.478515625
+                },
+                "scheduledComplete": {
+                  "count": 10000,
+                  "min": 0.46875,
+                  "mean": 1.9707736572265624,
+                  "p50": 0.838623046875,
+                  "p95": 3.327526855468748,
+                  "p99": 53.88700195312501,
+                  "max": 94.290283203125
+                },
+                "schedulerLag": {
+                  "count": 10000,
+                  "min": 0,
+                  "mean": 0.0739218017578125,
+                  "p50": 0.000732421875,
+                  "p95": 0.2389892578124968,
+                  "p99": 1.9754516601562524,
+                  "max": 10.37060546875
+                }
+              },
+              "responseBytes": {
+                "count": 10000,
+                "min": 25108,
+                "mean": 25108,
+                "p50": 25108,
+                "p95": 25108,
+                "p99": 25108,
+                "max": 25108
+              },
+              "cpu": {
+                "processCpuTimeMs": 3338.21,
+                "averageCpuPercent": 55.61949750362639,
+                "averageCpuCores": 0.5561949750362639,
+                "cpuMsPerSuccessfulRequest": 0.2781841666666667,
+                "sampledCpuPercent": {
+                  "count": 61,
+                  "min": 0,
+                  "mean": 2.544262295081967,
+                  "p50": 2.6,
+                  "p95": 4.7,
+                  "p99": 4.94,
+                  "max": 5
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 11796480,
+                "averageRssBytes": 17025930.491803277,
+                "peakSampledRssBytes": 17784832,
+                "peakRssGrowthBytes": 5988352,
+                "sampleCount": 61
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 33447187,
+                "wallMs": 6051.741009999998,
+                "averageCores": 5.526870192351475,
+                "busiestWorkerUtilization": 0.6959797177440681,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 2119,
+                "timeWaitAtStart": 39,
+                "waitedMs": 60228.020846
+              },
+              "repeat": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "react",
+      "label": "React",
+      "language": "JavaScript",
+      "server": "node:http",
+      "framework": "React 19.2.4",
+      "health": {
+        "status": "ok",
+        "engine": "react",
+        "framework": "React 19.2.4",
+        "nodeEnv": "production",
+        "reactDomBuild": "production",
+        "runtime": "node",
+        "runtimeVersion": "v24.11.0",
+        "id": "canonical_pages_v1",
+        "workloads": {
+          "cards": {
+            "path": "/cards",
+            "cardinality": 32
+          },
+          "table": {
+            "path": "/table",
+            "cardinality": 1000
+          },
+          "products": {
+            "path": "/products",
+            "cardinality": 96
+          }
+        },
+        "renderPath": "renderToString into response.end; fresh string per request"
+      },
+      "workloads": {
+        "cards": {
+          "canonicalDump": {
+            "bytes": 25202,
+            "sha256": "768a7a20cc8e661f7653ebb341e1750e2ee88e78b9aafe3cd667f29cb98bb8a4"
+          },
+          "parity": {
+            "bytes": 25202,
+            "sha256": "768a7a20cc8e661f7653ebb341e1750e2ee88e78b9aafe3cd667f29cb98bb8a4",
+            "byteIdenticalToCanonicalDump": true
+          },
+          "phases": [
+            {
+              "mode": "closed",
+              "offeredRps": null,
+              "concurrency": 64,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 27372,
+              "sentRequests": 23608,
+              "successfulRequests": 23608,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 4721.6,
+              "steadyStateCompletedResponses": 23608,
+              "completionThroughputRps": 4721.6,
+              "phaseWallMs": 6014.4970703125,
+              "maxObservedInFlight": 64,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 23608,
+                  "min": 3.78369140625,
+                  "mean": 13.394865774777088,
+                  "p50": 12.1644287109375,
+                  "p95": 23.229699707031234,
+                  "p99": 27.9955029296875,
+                  "max": 110.47021484375
+                },
+                "complete": {
+                  "count": 23608,
+                  "min": 3.860107421875,
+                  "mean": 13.49986640932761,
+                  "p50": 12.2650146484375,
+                  "p95": 23.364331054687497,
+                  "p99": 28.070241699218755,
+                  "max": 110.47802734375
+                },
+                "scheduledFirstByte": {
+                  "count": 23608,
+                  "min": 3.783935546875,
+                  "mean": 13.395080390601835,
+                  "p50": 12.16455078125,
+                  "p95": 23.229943847656234,
+                  "p99": 27.99576416015625,
+                  "max": 110.470458984375
+                },
+                "scheduledComplete": {
+                  "count": 23608,
+                  "min": 3.8603515625,
+                  "mean": 13.500081025152358,
+                  "p50": 12.2652587890625,
+                  "p95": 23.364575195312497,
+                  "p99": 28.070485839843755,
+                  "max": 110.478271484375
+                },
+                "schedulerLag": {
+                  "count": 23608,
+                  "min": 0,
+                  "mean": 0.00021461582474690782,
+                  "p50": 0.000244140625,
+                  "p95": 0.000244140625,
+                  "p99": 0.001953125,
+                  "max": 0.140625
+                }
+              },
+              "responseBytes": {
+                "count": 23608,
+                "min": 25202,
+                "mean": 25202,
+                "p50": 25202,
+                "p95": 25202,
+                "p99": 25202,
+                "max": 25202
+              },
+              "cpu": {
+                "processCpuTimeMs": 5694.223,
+                "averageCpuPercent": 94.67496506244271,
+                "averageCpuCores": 0.9467496506244271,
+                "cpuMsPerSuccessfulRequest": 0.20803094403039601,
+                "sampledCpuPercent": {
+                  "count": 60,
+                  "min": 18.7,
+                  "mean": 73.615,
+                  "p50": 80.05000000000001,
+                  "p95": 86.11999999999999,
+                  "p99": 86.582,
+                  "max": 86.7
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 86343680,
+                "averageRssBytes": 136092876.8,
+                "peakSampledRssBytes": 150327296,
+                "peakRssGrowthBytes": 63983616,
+                "sampleCount": 60
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 8703642,
+                "wallMs": 6063.884974999994,
+                "averageCores": 1.435324389542862,
+                "busiestWorkerUtilization": 0.1917604745256697,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 130,
+                "timeWaitAtStart": 130,
+                "waitedMs": 3.566737999994075
+              },
+              "repeat": 1
+            },
+            {
+              "mode": "closed",
+              "offeredRps": null,
+              "concurrency": 64,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 27326,
+              "sentRequests": 23396,
+              "successfulRequests": 23396,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 4679.2,
+              "steadyStateCompletedResponses": 23395,
+              "completionThroughputRps": 4679,
+              "phaseWallMs": 6011.286865234375,
+              "maxObservedInFlight": 64,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 23396,
+                  "min": 5.59326171875,
+                  "mean": 13.515026659288045,
+                  "p50": 12.3199462890625,
+                  "p95": 23.3660888671875,
+                  "p99": 28.80036621093749,
+                  "max": 61.955322265625
+                },
+                "complete": {
+                  "count": 23396,
+                  "min": 5.69091796875,
+                  "mean": 13.621720599524892,
+                  "p50": 12.4229736328125,
+                  "p95": 23.46875,
+                  "p99": 28.91054687499995,
+                  "max": 62.0615234375
+                },
+                "scheduledFirstByte": {
+                  "count": 23396,
+                  "min": 5.59375,
+                  "mean": 13.515195322517737,
+                  "p50": 12.3201904296875,
+                  "p95": 23.36627197265625,
+                  "p99": 28.80036621093749,
+                  "max": 61.955322265625
+                },
+                "scheduledComplete": {
+                  "count": 23396,
+                  "min": 5.69140625,
+                  "mean": 13.621889262754584,
+                  "p50": 12.423095703125,
+                  "p95": 23.46893310546875,
+                  "p99": 28.91054687499995,
+                  "max": 62.0615234375
+                },
+                "schedulerLag": {
+                  "count": 23396,
+                  "min": 0,
+                  "mean": 0.00016866322969204137,
+                  "p50": 0,
+                  "p95": 0.000244140625,
+                  "p99": 0.001953125,
+                  "max": 0.1064453125
+                }
+              },
+              "responseBytes": {
+                "count": 23396,
+                "min": 25202,
+                "mean": 25202,
+                "p50": 25202,
+                "p95": 25202,
+                "p99": 25202,
+                "max": 25202
+              },
+              "cpu": {
+                "processCpuTimeMs": 5676.014,
+                "averageCpuPercent": 94.42261078616312,
+                "averageCpuCores": 0.9442261078616312,
+                "cpuMsPerSuccessfulRequest": 0.207714777135329,
+                "sampledCpuPercent": {
+                  "count": 60,
+                  "min": 19,
+                  "mean": 73.73666666666666,
+                  "p50": 80.15,
+                  "p95": 86.11,
+                  "p99": 86.582,
+                  "max": 86.7
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 83218432,
+                "averageRssBytes": 136060518.4,
+                "peakSampledRssBytes": 148860928,
+                "peakRssGrowthBytes": 65642496,
+                "sampleCount": 60
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 8311636,
+                "wallMs": 6060.741623000009,
+                "averageCores": 1.3713892650460522,
+                "busiestWorkerUtilization": 0.19510120601621928,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 304,
+                "timeWaitAtStart": 304,
+                "waitedMs": 4.518266999992193
+              },
+              "repeat": 2
+            },
+            {
+              "mode": "closed",
+              "offeredRps": null,
+              "concurrency": 64,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 27678,
+              "sentRequests": 23900,
+              "successfulRequests": 23900,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 4780,
+              "steadyStateCompletedResponses": 23900,
+              "completionThroughputRps": 4780,
+              "phaseWallMs": 6012.037353515625,
+              "maxObservedInFlight": 64,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 23900,
+                  "min": 5.56689453125,
+                  "mean": 13.219421774892128,
+                  "p50": 11.9462890625,
+                  "p95": 22.88541259765624,
+                  "p99": 27.531354980468695,
+                  "max": 62.88134765625
+                },
+                "complete": {
+                  "count": 23900,
+                  "min": 5.677978515625,
+                  "mean": 13.330520887813808,
+                  "p50": 12.058349609375,
+                  "p95": 23.01929931640625,
+                  "p99": 27.599333496093678,
+                  "max": 62.90869140625
+                },
+                "scheduledFirstByte": {
+                  "count": 23900,
+                  "min": 5.568359375,
+                  "mean": 13.219644484260591,
+                  "p50": 11.946533203125,
+                  "p95": 22.886047363281236,
+                  "p99": 27.531359863281192,
+                  "max": 62.881591796875
+                },
+                "scheduledComplete": {
+                  "count": 23900,
+                  "min": 5.679443359375,
+                  "mean": 13.33074359718227,
+                  "p50": 12.05859375,
+                  "p95": 23.0193115234375,
+                  "p99": 27.599335937499927,
+                  "max": 62.908935546875
+                },
+                "schedulerLag": {
+                  "count": 23900,
+                  "min": 0,
+                  "mean": 0.0002227093684623431,
+                  "p50": 0.000244140625,
+                  "p95": 0.00048828125,
+                  "p99": 0.001953125,
+                  "max": 0.024169921875
+                }
+              },
+              "responseBytes": {
+                "count": 23900,
+                "min": 25202,
+                "mean": 25202,
+                "p50": 25202,
+                "p95": 25202,
+                "p99": 25202,
+                "max": 25202
+              },
+              "cpu": {
+                "processCpuTimeMs": 5613.363,
+                "averageCpuPercent": 93.36873126241483,
+                "averageCpuCores": 0.9336873126241483,
+                "cpuMsPerSuccessfulRequest": 0.20280955993930197,
+                "sampledCpuPercent": {
+                  "count": 61,
+                  "min": 0.2,
+                  "mean": 4.447540983606556,
+                  "p50": 4.5,
+                  "p95": 8.1,
+                  "p99": 8.44,
+                  "max": 8.5
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 82116608,
+                "averageRssBytes": 133969819.27868852,
+                "peakSampledRssBytes": 148107264,
+                "peakRssGrowthBytes": 65990656,
+                "sampleCount": 61
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 8156107,
+                "wallMs": 6062.144279,
+                "averageCores": 1.345416180253865,
+                "busiestWorkerUtilization": 0.1944768233868251,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 2437,
+                "timeWaitAtStart": 62,
+                "waitedMs": 60764.71031199998
+              },
+              "repeat": 3
+            },
+            {
+              "mode": "open",
+              "offeredRps": 2000,
+              "concurrency": null,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 12000,
+              "sentRequests": 10000,
+              "successfulRequests": 10000,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 2000,
+              "steadyStateCompletedResponses": 9995,
+              "completionThroughputRps": 1999,
+              "phaseWallMs": 6005.22412109375,
+              "maxObservedInFlight": 106,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 10000,
+                  "min": 0.414306640625,
+                  "mean": 1.622607177734375,
+                  "p50": 0.7679443359375,
+                  "p95": 4.3045776367187445,
+                  "p99": 20.245920410156266,
+                  "max": 46.10400390625
+                },
+                "complete": {
+                  "count": 10000,
+                  "min": 0.521240234375,
+                  "mean": 1.8109542724609375,
+                  "p50": 0.920166015625,
+                  "p95": 4.570434570312495,
+                  "p99": 20.602487792968788,
+                  "max": 46.161376953125
+                },
+                "scheduledFirstByte": {
+                  "count": 10000,
+                  "min": 0.41455078125,
+                  "mean": 1.9151099365234374,
+                  "p50": 0.7811279296875,
+                  "p95": 4.922705078124999,
+                  "p99": 24.600742187500074,
+                  "max": 101.5908203125
+                },
+                "scheduledComplete": {
+                  "count": 10000,
+                  "min": 0.523193359375,
+                  "mean": 2.10345703125,
+                  "p50": 0.93359375,
+                  "p95": 5.138220214843746,
+                  "p99": 25.764851074218765,
+                  "max": 104.00390625
+                },
+                "schedulerLag": {
+                  "count": 10000,
+                  "min": 0,
+                  "mean": 0.2925027587890625,
+                  "p50": 0.000732421875,
+                  "p95": 0.35817871093749964,
+                  "p99": 3.1205688476562545,
+                  "max": 95.98193359375
+                }
+              },
+              "responseBytes": {
+                "count": 10000,
+                "min": 25202,
+                "mean": 25202,
+                "p50": 25202,
+                "p95": 25202,
+                "p99": 25202,
+                "max": 25202
+              },
+              "cpu": {
+                "processCpuTimeMs": 3714.695,
+                "averageCpuPercent": 61.85772462599499,
+                "averageCpuCores": 0.6185772462599499,
+                "cpuMsPerSuccessfulRequest": 0.30955791666666665,
+                "sampledCpuPercent": {
+                  "count": 60,
+                  "min": 19,
+                  "mean": 52.154999999999994,
+                  "p50": 54.7,
+                  "p95": 57.305,
+                  "p99": 57.4,
+                  "max": 57.4
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 86507520,
+                "averageRssBytes": 119222886.4,
+                "peakSampledRssBytes": 124747776,
+                "peakRssGrowthBytes": 38240256,
+                "sampleCount": 60
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 32294617,
+                "wallMs": 6055.267891000025,
+                "averageCores": 5.33330937314923,
+                "busiestWorkerUtilization": 0.6844066585802636,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 384,
+                "timeWaitAtStart": 384,
+                "waitedMs": 6.00257299997611
+              },
+              "repeat": 1
+            },
+            {
+              "mode": "open",
+              "offeredRps": 2000,
+              "concurrency": null,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 12000,
+              "sentRequests": 10000,
+              "successfulRequests": 10000,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 2000,
+              "steadyStateCompletedResponses": 9997,
+              "completionThroughputRps": 1999.4,
+              "phaseWallMs": 6002.9794921875,
+              "maxObservedInFlight": 77,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 10000,
+                  "min": 0.40185546875,
+                  "mean": 1.8098464111328125,
+                  "p50": 0.7791748046875,
+                  "p95": 5.382336425781246,
+                  "p99": 26.688117675781257,
+                  "max": 70.410888671875
+                },
+                "complete": {
+                  "count": 10000,
+                  "min": 0.502685546875,
+                  "mean": 1.9826484375,
+                  "p50": 0.9248046875,
+                  "p95": 5.710559082031245,
+                  "p99": 26.728486328125005,
+                  "max": 71.33203125
+                },
+                "scheduledFirstByte": {
+                  "count": 10000,
+                  "min": 0.402587890625,
+                  "mean": 1.881383544921875,
+                  "p50": 0.794677734375,
+                  "p95": 5.59661865234374,
+                  "p99": 26.68981689453126,
+                  "max": 70.597900390625
+                },
+                "scheduledComplete": {
+                  "count": 10000,
+                  "min": 0.50341796875,
+                  "mean": 2.0541855712890627,
+                  "p50": 0.93896484375,
+                  "p95": 5.8537963867187495,
+                  "p99": 26.730185546875006,
+                  "max": 71.332275390625
+                },
+                "schedulerLag": {
+                  "count": 10000,
+                  "min": 0,
+                  "mean": 0.0715371337890625,
+                  "p50": 0.000732421875,
+                  "p95": 0.2203247070312484,
+                  "p99": 2.0044287109375007,
+                  "max": 4.8134765625
+                }
+              },
+              "responseBytes": {
+                "count": 10000,
+                "min": 25202,
+                "mean": 25202,
+                "p50": 25202,
+                "p95": 25202,
+                "p99": 25202,
+                "max": 25202
+              },
+              "cpu": {
+                "processCpuTimeMs": 3786.309,
+                "averageCpuPercent": 63.073828670040314,
+                "averageCpuCores": 0.6307382867004031,
+                "cpuMsPerSuccessfulRequest": 0.31552575,
+                "sampledCpuPercent": {
+                  "count": 60,
+                  "min": 17.6,
+                  "mean": 51.361666666666686,
+                  "p50": 55.4,
+                  "p95": 57.9,
+                  "p99": 58.1,
+                  "max": 58.1
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 84189184,
+                "averageRssBytes": 112769297.06666666,
+                "peakSampledRssBytes": 122851328,
+                "peakRssGrowthBytes": 38662144,
+                "sampleCount": 60
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 32905226,
+                "wallMs": 6052.30415500002,
+                "averageCores": 5.436809710367223,
+                "busiestWorkerUtilization": 0.6837496623502867,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 562,
+                "timeWaitAtStart": 562,
+                "waitedMs": 5.3459959999891
+              },
+              "repeat": 2
+            },
+            {
+              "mode": "open",
+              "offeredRps": 2000,
+              "concurrency": null,
+              "preRollSeconds": 1,
+              "durationSeconds": 5,
+              "arrivalWindowSeconds": 6,
+              "totalSentRequests": 12000,
+              "sentRequests": 10000,
+              "successfulRequests": 10000,
+              "errorCount": 0,
+              "errorSamples": [],
+              "achievedGoodputRps": 2000,
+              "steadyStateCompletedResponses": 9999,
+              "completionThroughputRps": 1999.8,
+              "phaseWallMs": 6001.427490234375,
+              "maxObservedInFlight": 64,
+              "latencyMs": {
+                "firstByte": {
+                  "count": 10000,
+                  "min": 0.42431640625,
+                  "mean": 1.119575390625,
+                  "p50": 0.709228515625,
+                  "p95": 2.80958251953125,
+                  "p99": 9.104101562500029,
+                  "max": 27.01171875
+                },
+                "complete": {
+                  "count": 10000,
+                  "min": 0.522705078125,
+                  "mean": 1.27613134765625,
+                  "p50": 0.8577880859375,
+                  "p95": 3.0806762695312484,
+                  "p99": 9.611899414062517,
+                  "max": 27.337890625
+                },
+                "scheduledFirstByte": {
+                  "count": 10000,
+                  "min": 0.428466796875,
+                  "mean": 1.1862810546875,
+                  "p50": 0.718505859375,
+                  "p95": 3.088195800781249,
+                  "p99": 9.736850585937539,
+                  "max": 27.01220703125
+                },
+                "scheduledComplete": {
+                  "count": 10000,
+                  "min": 0.523681640625,
+                  "mean": 1.34283701171875,
+                  "p50": 0.8671875,
+                  "p95": 3.2859130859374996,
+                  "p99": 9.998947753906254,
+                  "max": 27.33837890625
+                },
+                "schedulerLag": {
+                  "count": 10000,
+                  "min": 0,
+                  "mean": 0.0667056640625,
+                  "p50": 0.000732421875,
+                  "p95": 0.1847656249999936,
+                  "p99": 1.8060717773437536,
+                  "max": 10.27978515625
+                }
+              },
+              "responseBytes": {
+                "count": 10000,
+                "min": 25202,
+                "mean": 25202,
+                "p50": 25202,
+                "p95": 25202,
+                "p99": 25202,
+                "max": 25202
+              },
+              "cpu": {
+                "processCpuTimeMs": 3622.054,
+                "averageCpuPercent": 60.353207730891825,
+                "averageCpuCores": 0.6035320773089182,
+                "cpuMsPerSuccessfulRequest": 0.30183783333333336,
+                "sampledCpuPercent": {
+                  "count": 59,
+                  "min": 0.2,
+                  "mean": 3.086440677966101,
+                  "p50": 3.1,
+                  "p95": 5.51,
+                  "p99": 5.642,
+                  "max": 5.7
+                }
+              },
+              "memory": {
+                "baselineRssBytes": 82776064,
+                "averageRssBytes": 94751379.52542374,
+                "peakSampledRssBytes": 97517568,
+                "peakRssGrowthBytes": 14741504,
+                "sampleCount": 59
+              },
+              "generator": {
+                "workerCount": 8,
+                "cpuMicros": 33132418,
+                "wallMs": 6051.01403099997,
+                "averageCores": 5.475514984804068,
+                "busiestWorkerUtilization": 0.6993647945091336,
+                "cpuLimit": 0.8,
+                "lagP95LimitMs": 25
+              },
+              "loadGeneratorValid": true,
+              "socketDrain": {
+                "timeWaitBefore": 2679,
+                "timeWaitAtStart": 1378,
+                "waitedMs": 57925.49629400001
+              },
+              "repeat": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "generatorLimitedPhases": [],
+  "completedAt": "2026-12-19T22:49:17.636Z"
+}
