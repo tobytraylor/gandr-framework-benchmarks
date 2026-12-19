@@ -2,3 +2,6 @@
 build/
 results/
 __pycache__/
+
+# Local export dry-run/review transcripts are not publication evidence.
+/export-*.json
